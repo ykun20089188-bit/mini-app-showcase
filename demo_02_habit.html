@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Streakly — Habit & Study Tracker</title>
+<style>*{box-sizing:border-box;font-family:system-ui,Segoe UI,Arial}body{margin:0;background:#111827;color:#f3f4f6}
+header{background:linear-gradient(135deg,#059669,#0ea5e9);padding:22px}h1{margin:0;font-size:26px}.sub{opacity:.9;font-size:14px}
+.wrap{max-width:820px;margin:auto;padding:16px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.card{background:#1f2937;border-radius:14px;padding:16px}.num{font-size:28px;font-weight:800;color:#34d399}.lbl{color:#9ca3af;font-size:13px}
+.habit{background:#1f2937;border-radius:14px;padding:16px;margin-top:12px;display:flex;align-items:center;gap:14px}
+.habit h3{margin:0;flex:1}.meta{color:#9ca3af;font-size:13px}
+.check{width:52px;height:52px;border-radius:50%;border:3px solid #34d399;background:transparent;color:#34d399;font-size:24px;cursor:pointer}
+.check.done{background:#34d399;color:#064e3b}.bar{height:10px;background:#374151;border-radius:99px;overflow:hidden;margin-top:8px}
+.fill{height:100%;background:linear-gradient(90deg,#34d399,#0ea5e9)}
+input{padding:11px;border-radius:9px;border:1px solid #4b5563;background:#0b1220;color:#fff;flex:1}
+button.add{background:#059669;color:#fff;border:0;padding:11px 18px;border-radius:9px;font-weight:700;cursor:pointer}
+.row{display:flex;gap:8px;margin-top:16px}.del{background:none;border:0;color:#f87171;cursor:pointer;font-size:18px}
+</style></head><body>
+<header><h1>🔥 Streakly</h1><div class="sub">Build daily habits &amp; study streaks — offline, no account, your data never leaves this device.</div></header>
+<div class="wrap">
+<div class="cards">
+<div class="card"><div class="num" id="cToday">0/0</div><div class="lbl">Done today</div></div>
+<div class="card"><div class="num" id="cBest">0</div><div class="lbl">Best streak (days)</div></div>
+<div class="card"><div class="num" id="cRate">0%</div><div class="lbl">This week</div></div>
+</div>
+<div id="list"></div>
+<div class="row"><input id="name" placeholder="New habit, e.g. Read 10 pages"><button class="add" onclick="add()">+ Add habit</button></div>
+<p style="color:#9ca3af;font-size:13px">Tip: tap the circle each day. Progress is saved automatically in your browser.</p>
+</div>
+<script>
+const today=new Date().toISOString().slice(0,10);
+let habits=JSON.parse(localStorage.getItem('streakly')||'null')||[
+{name:'📚 Study English 30 min',streak:12,done:false,week:6},
+{name:'🏃 Morning run',streak:5,done:true,week:4},
+{name:'💻 Code practice',streak:21,done:false,week:7},
+{name:'🧘 Meditate 10 min',streak:3,done:false,week:3}];
+function save(){localStorage.setItem('streakly',JSON.stringify(habits))}
+function render(){save();const el=document.getElementById('list');el.innerHTML='';
+habits.forEach((h,i)=>{el.innerHTML+=`<div class="habit">
+<button class="check ${h.done?'done':''}" onclick="toggle(${i})">${h.done?'✓':''}</button>
+<div style="flex:1"><h3>${h.name}</h3><div class="meta">🔥 ${h.streak}-day streak · ${h.week}/7 this week</div>
+<div class="bar"><div class="fill" style="width:${h.week/7*100}%"></div></div></div>
+<button class="del" onclick="del(${i})">✕</button></div>`});
+const done=habits.filter(h=>h.done).length;
+cToday.textContent=done+'/'+habits.length;
+cBest.textContent=Math.max(0,...habits.map(h=>h.streak));
+cRate.textContent=habits.length?Math.round(habits.reduce((s,h)=>s+h.week,0)/(habits.length*7)*100)+'%':'0%';}
+function toggle(i){const h=habits[i];h.done=!h.done;
+if(h.done){h.streak++;h.week=Math.min(7,h.week+1)}else{h.streak=Math.max(0,h.streak-1);h.week=Math.max(0,h.week-1)}render()}
+function add(){const n=name.value.trim();if(!n)return;habits.push({name:n,streak:0,done:false,week:0});name.value='';render()}
+function del(i){habits.splice(i,1);render()}
+render();
+</script></body></html>

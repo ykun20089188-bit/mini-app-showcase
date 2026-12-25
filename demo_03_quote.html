@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuoteFast — Instant Price Quote Calculator</title>
+<style>*{box-sizing:border-box;font-family:system-ui,Segoe UI,Arial}body{margin:0;background:#f8fafc;color:#0f172a}
+header{background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;padding:22px}h1{margin:0;font-size:26px}.sub{opacity:.92;font-size:14px}
+.wrap{max-width:900px;margin:auto;padding:16px;display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.panel{background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 12px rgba(0,0,0,.07)}
+table{width:100%;border-collapse:collapse}th,td{padding:9px;text-align:left;border-bottom:1px solid #e2e8f0}
+input,select{padding:9px;border-radius:8px;border:1px solid #cbd5e1;width:100%}
+button{background:#f59e0b;color:#fff;border:0;padding:10px 16px;border-radius:9px;font-weight:700;cursor:pointer}
+.total{font-size:34px;font-weight:900;color:#dc2626}.line{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #e2e8f0}
+.row{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;margin-top:12px}
+@media(max-width:700px){.wrap{grid-template-columns:1fr}.row{grid-template-columns:1fr 1fr}}
+@media print{header,.noprint{display:none}}
+</style></head><body>
+<header><h1>🧾 QuoteFast</h1><div class="sub">Create a clean price quote in seconds — print it or save as PDF. Works offline.</div></header>
+<div class="wrap">
+<div class="panel"><h3 style="margin-top:0">Items</h3>
+<table><thead><tr><th>Service / Item</th><th>Qty</th><th>Unit price</th><th>Amount</th><th></th></tr></thead><tbody id="tb"></tbody></table>
+<div class="row noprint"><input id="name" placeholder="Item name"><input id="qty" type="number" value="1" min="1">
+<input id="price" type="number" step="0.01" placeholder="Price $"><button onclick="add()">+ Add</button></div>
+<p class="noprint" style="color:#64748b;font-size:13px">Presets:
+<button onclick="preset('Logo design',1,80)">Logo $80</button>
+<button onclick="preset('Social media post',10,15)">10 posts $150</button>
+<button onclick="preset('Video edit (1 min)',3,45)">3 videos $135</button></p>
+</div>
+<div class="panel"><h3 style="margin-top:0">Quote summary</h3>
+<div class="line"><span>Subtotal</span><b id="sub">$0.00</b></div>
+<div class="line"><span>Discount %</span><input id="disc" type="number" value="0" min="0" max="90" style="width:80px" onchange="render()"></div>
+<div class="line"><span>Tax %</span><input id="tax" type="number" value="0" min="0" max="50" style="width:80px" onchange="render()"></div>
+<p class="total" id="grand">$0.00</p>
+<p style="color:#64748b;font-size:13px">Valid for 14 days. 50% deposit to start.</p>
+<button class="noprint" onclick="window.print()">🖨 Print / Save PDF</button>
+</div></div>
+<script>
+let items=JSON.parse(localStorage.getItem('quotefast')||'null')||[
+{name:'Logo design',qty:1,price:80},{name:'Business card design',qty:1,price:40},
+{name:'Social media templates (pack of 10)',qty:1,price:60}];
+function save(){localStorage.setItem('quotefast',JSON.stringify(items))}
+function money(n){return '$'+n.toFixed(2)}
+function render(){save();const tb=document.getElementById('tb');tb.innerHTML='';let s=0;
+items.forEach((it,i)=>{const a=it.qty*it.price;s+=a;
+tb.innerHTML+=`<tr><td>${it.name}</td><td>${it.qty}</td><td>${money(it.price)}</td><td><b>${money(a)}</b></td>
+<td class="noprint"><button onclick="del(${i})">✕</button></td></tr>`});
+const d=s*(+disc.value||0)/100,t=(s-d)*(+tax.value||0)/100;
+sub.textContent=money(s);grand.textContent=money(s-d+t);}
+function add(){const n=name.value.trim();if(!n)return alert('Enter an item name');
+items.push({name:n,qty:+qty.value||1,price:+price.value||0});name.value=price.value='';qty.value=1;render()}
+function preset(n,q,p){items.push({name:n,qty:q,price:p});render()}
+function del(i){items.splice(i,1);render()}
+render();
+</script></body></html>

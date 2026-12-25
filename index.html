@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Custom Offline Mini Apps — One File, No Server, No Monthly Fees</title>
+<meta name="description" content="Custom offline mini web apps for small businesses: inventory trackers, habit trackers, quote calculators. One single HTML file, works offline, no server, no monthly fees.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.6}
+.wrap{max-width:960px;margin:0 auto;padding:24px 20px 60px}
+header{text-align:center;padding:56px 0 36px}
+.badge{display:inline-block;background:#1e293b;color:#38bdf8;border:1px solid #334155;border-radius:999px;padding:4px 14px;font-size:13px;letter-spacing:.04em;margin-bottom:18px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.2;color:#f8fafc}
+h1 span{color:#38bdf8}
+.sub{max-width:640px;margin:18px auto 0;color:#94a3b8;font-size:17px}
+.cta{display:inline-block;margin-top:28px;background:#1dbf73;color:#fff;font-weight:700;font-size:17px;text-decoration:none;padding:14px 32px;border-radius:10px}
+.cta:hover{background:#19a463}
+.cta-note{display:block;margin-top:10px;color:#64748b;font-size:13px}
+h2{font-size:24px;color:#f8fafc;margin:48px 0 6px}
+.lead{color:#94a3b8;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:24px;display:flex;flex-direction:column}
+.card .icon{font-size:34px;margin-bottom:12px}
+.card h3{color:#f8fafc;font-size:19px;margin-bottom:8px}
+.card p{color:#94a3b8;font-size:15px;flex:1}
+.card ul{color:#cbd5e1;font-size:14px;margin:14px 0 18px 18px}
+.card a{display:inline-block;text-align:center;background:#0ea5e9;color:#fff;font-weight:600;text-decoration:none;padding:11px 18px;border-radius:9px}
+.card a:hover{background:#0284c7}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:8px}
+.feat{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:20px}
+.feat h3{color:#f8fafc;font-size:16px;margin-bottom:6px}
+.feat p{color:#94a3b8;font-size:14px}
+.steps{counter-reset:step;margin-top:8px}
+.step{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid #1e293b}
+.step:last-child{border-bottom:none}
+.step b{flex:none;width:34px;height:34px;border-radius:50%;background:#0ea5e9;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px}
+.step p{color:#cbd5e1}
+.step p strong{color:#f8fafc}
+.price{text-align:center;background:#1e293b;border:1px solid #334155;border-radius:14px;padding:32px 24px;margin-top:48px}
+.price .amount{font-size:20px;color:#f8fafc}
+.price .amount strong{color:#38bdf8;font-size:28px}
+footer{text-align:center;color:#64748b;font-size:13px;margin-top:48px}
+footer a{color:#38bdf8}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="badge">CUSTOM MINI WEB APPS</span>
+  <h1>Your idea, turned into a <span>working app</span> — in one single file</h1>
+  <p class="sub">I build custom offline mini web apps for small businesses and individuals: inventory trackers, booking tools, habit trackers and quote calculators. No server, no installation, no monthly fees — and your data stays on your own device.</p>
+  <a class="cta" href="http://www.fiverr.com/s/wbDYEZD">Order on Fiverr →</a>
+  <span class="cta-note">Message me first with what your tool should do — I'll confirm the price and delivery time before you order.</span>
+</header>
+
+<h2>Try the live demos</h2>
+<p class="lead">These are real working samples. Click one and use it right in your browser — no sign-up, nothing to install. Your custom app will be built the same way, around your exact workflow.</p>
+
+<div class="grid">
+  <div class="card">
+    <div class="icon">📦</div>
+    <h3>StockRoom — Inventory &amp; Sales Tracker</h3>
+    <p>For small shops and online sellers who need to know what they have, what sold, and what is running low.</p>
+    <ul>
+      <li>Stock in / stock out records</li>
+      <li>Low-stock alerts</li>
+      <li>Profit margin at a glance</li>
+      <li>Export &amp; import backup</li>
+    </ul>
+    <a href="demo_01_inventory.html">Open live demo</a>
+  </div>
+
+  <div class="card">
+    <div class="icon">🔥</div>
+    <h3>Streakly — Habit &amp; Study Tracker</h3>
+    <p>For learners and anyone building a daily routine — check in each day and watch your streak grow.</p>
+    <ul>
+      <li>Daily check-ins</li>
+      <li>Current &amp; best streaks</li>
+      <li>Weekly progress view</li>
+      <li>Works on phone &amp; computer</li>
+    </ul>
+    <a href="demo_02_habit.html">Open live demo</a>
+  </div>
+
+  <div class="card">
+    <div class="icon">🧾</div>
+    <h3>QuoteFast — Instant Price Quote Calculator</h3>
+    <p>For freelancers and tradespeople who quote jobs on the spot and want a clean, printable quote.</p>
+    <ul>
+      <li>Items, quantities &amp; unit prices</li>
+      <li>Discount &amp; tax handling</li>
+      <li>Instant totals</li>
+      <li>Print / save as PDF</li>
+    </ul>
+    <a href="demo_03_quote.html">Open live demo</a>
+  </div>
+</div>
+
+<h2>Why one offline file?</h2>
+<div class="feats">
+  <div class="feat"><h3>📄 One single file</h3><p>Your whole app is one HTML file. Double-click to open it in any browser — nothing to install.</p></div>
+  <div class="feat"><h3>📴 Works offline</h3><p>No internet needed after delivery. Use it in the shop, on site, or on the road.</p></div>
+  <div class="feat"><h3>🔒 Your data stays yours</h3><p>Everything is stored on your own device, with export/import backup built in. No accounts, no tracking.</p></div>
+  <div class="feat"><h3>💸 No monthly fees</h3><p>No server, no hosting, no subscriptions. Pay once for the build, use it forever.</p></div>
+  <div class="feat"><h3>📱 Phone &amp; computer</h3><p>Responsive design that adapts to any screen size, from phone to desktop.</p></div>
+  <div class="feat"><h3>🛠️ Built around you</h3><p>Your fields, your labels, your brand colors — not a generic template you have to adapt to.</p></div>
+</div>
+
+<h2>How it works</h2>
+<div class="steps">
+  <div class="step"><b>1</b><p><strong>Message me on Fiverr</strong> with what your tool should do — the fields you need, who will use it, and any example you like.</p></div>
+  <div class="step"><b>2</b><p><strong>I confirm price &amp; delivery time</strong> before you order, so there are no surprises.</p></div>
+  <div class="step"><b>3</b><p><strong>Place your order on Fiverr</strong> — payment is held safely by Fiverr until you approve the delivery.</p></div>
+  <div class="step"><b>4</b><p><strong>Receive your app</strong> as a single file, test it, and request revisions until it fits your workflow.</p></div>
+</div>
+
+<div class="price">
+  <p class="amount">Packages from <strong>$25</strong> · Standard <strong>$60</strong> · Premium <strong>$120</strong></p>
+  <p style="color:#94a3b8;margin-top:8px">Honest scope: these are offline single-file tools — no cloud sync, no user accounts, no online payments. If you need those, I'll tell you upfront.</p>
+  <a class="cta" href="http://www.fiverr.com/s/wbDYEZD">Order on Fiverr →</a>
+</div>
+
+<footer>
+  <p>Custom offline mini apps by Yang · Order securely through <a href="http://www.fiverr.com/s/wbDYEZD">Fiverr</a></p>
+</footer>
+
+</div>
+</body>
+</html>

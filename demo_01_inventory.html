@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StockRoom — Inventory & Sales Tracker</title>
+<style>*{box-sizing:border-box;font-family:system-ui,Segoe UI,Arial}body{margin:0;background:#0f172a;color:#e2e8f0}
+header{background:linear-gradient(135deg,#2563eb,#7c3aed);padding:22px}h1{margin:0;font-size:26px}.sub{opacity:.85;font-size:14px}
+.wrap{max-width:960px;margin:auto;padding:16px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.card{background:#1e293b;border-radius:14px;padding:16px}.num{font-size:28px;font-weight:800;color:#38bdf8}.lbl{color:#94a3b8;font-size:13px}
+table{width:100%;border-collapse:collapse;background:#1e293b;border-radius:14px;overflow:hidden;margin-top:16px}
+th,td{padding:11px;text-align:left;border-bottom:1px solid #334155}th{background:#16213a;color:#93c5fd}
+input,select{padding:10px;border-radius:9px;border:1px solid #475569;background:#0b1220;color:#fff;width:100%}
+button{background:#2563eb;color:#fff;border:0;padding:10px 16px;border-radius:9px;cursor:pointer;font-weight:700}
+button:hover{background:#1d4ed8}.row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:8px;margin-top:16px}
+.low{color:#fbbf24;font-weight:700}.del{background:#7f1d1d;padding:5px 10px}@media(max-width:640px){.row{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<header><h1>📦 StockRoom</h1><div class="sub">Inventory &amp; sales tracker for small shops — works offline, data stays on your device.</div></header>
+<div class="wrap">
+<div class="cards">
+<div class="card"><div class="num" id="cItems">0</div><div class="lbl">Products</div></div>
+<div class="card"><div class="num" id="cUnits">0</div><div class="lbl">Units in stock</div></div>
+<div class="card"><div class="num" id="cValue">$0</div><div class="lbl">Stock value</div></div>
+<div class="card"><div class="num" id="cLow">0</div><div class="lbl">Low-stock alerts</div></div>
+</div>
+<div class="row">
+<input id="name" placeholder="Product name"><input id="qty" type="number" placeholder="Qty">
+<input id="price" type="number" step="0.01" placeholder="Price $"><input id="cost" type="number" step="0.01" placeholder="Cost $">
+<button onclick="add()">+ Add</button></div>
+<table><thead><tr><th>Product</th><th>Qty</th><th>Price</th><th>Margin</th><th>Status</th><th></th></tr></thead><tbody id="tb"></tbody></table>
+<p><button onclick="exp()">⬇ Export backup (JSON)</button> <button onclick="document.getElementById('imp').click()">⬆ Import backup</button>
+<input type="file" id="imp" accept=".json" hidden onchange="imp(event)"></p>
+</div>
+<script>
+let items=JSON.parse(localStorage.getItem('stockroom')||'null')||[
+{name:'Organic Coffee Beans 500g',qty:42,price:14.99,cost:8.20},
+{name:'Ceramic Mug — Blue',qty:7,price:12.50,cost:5.00},
+{name:'Notebook A5 Dotted',qty:120,price:6.99,cost:2.40},
+{name:'LED Desk Lamp',qty:3,price:29.99,cost:16.00},
+{name:'Canvas Tote Bag',qty:58,price:9.99,cost:3.75}];
+function save(){localStorage.setItem('stockroom',JSON.stringify(items))}
+function render(){save();const tb=document.getElementById('tb');tb.innerHTML='';
+let units=0,value=0,low=0;
+items.forEach((it,i)=>{units+=it.qty;value+=it.qty*it.price;const isLow=it.qty<=10;if(isLow)low++;
+const m=it.price?Math.round((it.price-it.cost)/it.price*100):0;
+tb.innerHTML+=`<tr><td>${it.name}</td><td>${it.qty}</td><td>$${it.price.toFixed(2)}</td><td>${m}%</td>
+<td class="${isLow?'low':''}">${isLow?'⚠ Low stock':'✓ OK'}</td>
+<td><button onclick="sell(${i})">Sell 1</button> <button class="del" onclick="del(${i})">✕</button></td></tr>`});
+cItems.textContent=items.length;cUnits.textContent=units;cValue.textContent='$'+value.toLocaleString(undefined,{maximumFractionDigits:0});cLow.textContent=low;}
+function add(){const n=name.value.trim();if(!n)return alert('Enter a product name');
+items.push({name:n,qty:+qty.value||0,price:+price.value||0,cost:+cost.value||0});name.value=qty.value=price.value=cost.value='';render()}
+function sell(i){if(items[i].qty>0)items[i].qty--;render()}
+function del(i){items.splice(i,1);render()}
+function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(items,null,2)],{type:'application/json'}));a.download='stockroom-backup.json';a.click()}
+function imp(e){const f=e.target.files[0];if(!f)return;f.text().then(t=>{items=JSON.parse(t);render()})}
+render();
+</script></body></html>
