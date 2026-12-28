@@ -1,0 +1,169 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Profit Calculator Lite — Free, Offline</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f2e2a;color:#123}
+.wrap{max-width:1060px;margin:auto;padding:18px}
+.hero{color:#fff;padding:20px 4px 12px}.hero h1{margin:0;font-size:clamp(27px,5vw,42px);line-height:1.08}
+.hero p{opacity:.93;max-width:760px;line-height:1.55}.badge{display:inline-block;background:#ffb703;color:#222;font-weight:800;border-radius:999px;padding:6px 12px;margin-bottom:10px;font-size:13px}
+.lang{float:right;background:#fff;color:#14532d;border:0;border-radius:999px;padding:10px 16px;font-size:15px;font-weight:800;cursor:pointer}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);margin-bottom:16px}
+.upgrade{background:linear-gradient(135deg,#fffbeb,#fef3c7);border:2px dashed #f59e0b}
+h2{margin:0 0 12px;font-size:20px}label{display:block;font-size:13px;font-weight:700;color:#456;margin:12px 0 5px}
+input,select{width:100%;padding:13px;border:1.5px solid #cfd8d5;border-radius:11px;font-size:16px;background:#fbfdfc}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:560px){.row3{grid-template-columns:1fr 1fr}}
+button{border:0;border-radius:12px;padding:14px 16px;font-weight:800;cursor:pointer;font-size:16px;min-height:50px}
+.primary{background:#ffb703;color:#1d1d1d;width:100%;margin-top:16px}.ghost{background:#e7f0ed;color:#14532d;width:100%;margin-top:10px}
+.presets{display:flex;flex-wrap:wrap;gap:8px}.presets button{background:#e7f0ed;color:#14532d;padding:10px 13px;font-size:14px;min-height:44px}
+.presets button.on{background:#147d64;color:#fff}
+.big{font-size:38px;font-weight:900;line-height:1}.good{color:#0b7a55}.bad{color:#c0392b}.warn{color:#b7791f}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.kpi{background:#f2f7f5;border-radius:13px;padding:12px}.kpi b{display:block;font-size:19px;margin-top:3px}.kpi span{font-size:12px;color:#567;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}td{padding:7px 2px;border-bottom:1px solid #edf1ef}td:last-child{text-align:right;font-weight:700}
+.note{font-size:13px;color:#567;line-height:1.6}.verdict{border-radius:13px;padding:13px;font-weight:800;margin-top:14px;background:#e9f7f1;line-height:1.5}
+a.btn{display:block;text-align:center;background:#b45309;color:#fff;text-decoration:none;border-radius:12px;padding:14px;font-weight:800;margin-top:10px}
+.small{font-size:12px;color:#678;font-weight:700}footer{color:#cfe5de;text-align:center;padding:22px;font-size:13px;line-height:1.7}
+</style></head><body><div class="wrap">
+<header class="hero"><button class="lang" onclick="toggleLang()" id="langBtn">中文</button>
+<span class="badge" id="badge"></span><h1 id="title"></h1><p id="subtitle"></p></header>
+<div id="upTop"></div>
+<div class="grid">
+<section class="card"><h2 id="hProduct"></h2>
+<label id="lName"></label><input id="name" value="Phone case">
+<div class="row"><div><label id="lCur"></label><select id="cur">
+<option value="PHP">₱ Philippine Peso</option><option value="MYR">RM Malaysian Ringgit</option>
+<option value="THB">฿ Thai Baht</option><option value="IDR">Rp Indonesian Rupiah</option>
+<option value="VND">₫ Vietnamese Dong</option><option value="SGD">S$ Singapore Dollar</option>
+<option value="USD">$ US Dollar</option></select></div>
+<div><label id="lQty"></label><input id="qty" type="number" min="1" value="100"></div></div>
+<div class="row"><div><label id="lPrice"></label><input id="price" type="number" step="any" value="299"></div>
+<div><label id="lCost"></label><input id="cost" type="number" step="any" value="120"></div></div>
+<h2 style="margin-top:22px" id="hFees"></h2>
+<label id="lPreset"></label>
+<div class="presets" id="presets">
+<button data-p="shopee">Shopee</button><button data-p="tiktok">TikTok Shop</button>
+<button data-p="lazada">Lazada</button><button data-p="facebook">Facebook / direct</button>
+<button data-p="custom" class="on" id="presetCustom"></button></div>
+<div class="row3">
+<div><label id="lComm"></label><input id="comm" type="number" step="any" value="8"></div>
+<div><label id="lTrans"></label><input id="trans" type="number" step="any" value="2"></div>
+<div><label id="lVoucher"></label><input id="voucher" type="number" step="any" value="0"></div></div>
+<div class="row3">
+<div><label id="lShip"></label><input id="ship" type="number" step="any" value="35"></div>
+<div><label id="lPack"></label><input id="pack" type="number" step="any" value="10"></div>
+<div><label id="lAds"></label><input id="ads" type="number" step="any" value="15"></div></div>
+<div class="row"><div><label id="lRet"></label><input id="ret" type="number" step="any" value="3"></div>
+<div><label id="lOther"></label><input id="other" type="number" step="any" value="0"></div></div>
+<p class="note" id="liteNote"></p>
+</section>
+<section class="card"><h2 id="hResult"></h2>
+<div class="small" id="lNet"></div><div class="big" id="net">—</div>
+<div class="verdict" id="verdict"></div>
+<div class="kpis">
+<div class="kpi"><span id="lMargin"></span><b id="margin">—</b></div>
+<div class="kpi"><span id="lRoi"></span><b id="roi">—</b></div>
+<div class="kpi"><span id="lBe"></span><b id="be">—</b></div>
+<div class="kpi"><span id="lP20"></span><b id="p20">—</b></div>
+<div class="kpi"><span id="lTotal"></span><b id="total">—</b></div>
+<div class="kpi"><span id="lRecv"></span><b id="recv">—</b></div></div>
+<table id="breakdown"></table>
+<p class="note" id="howNote"></p>
+<button class="ghost" id="copyBtn"></button>
+<button class="ghost" id="shareBtn"></button>
+</section></div>
+<div id="upBottom"></div>
+<footer id="foot"></footer></div>
+<script>
+const BUNDLE='https://contra.com/products/gLCVhJ9m-sea-growth-bundle-3-offline-tools-for-sellers';
+const PACK='https://contra.com/products/mCjy4Wxq-sea-seller-starter-pack-shopee-and-tik-tok-shop-sellers';
+const SHOWCASE='https://ykun20089188-bit.github.io/mini-app-showcase/';
+const T={
+en:{badge:'FREE LITE • OFFLINE • NO SUBSCRIPTION',title:'Know your real profit before you ship. 📦',
+sub:'For Shopee, TikTok Shop, Lazada & Facebook sellers in Southeast Asia. Free Lite calculates ONE product at a time — platform fees, shipping, vouchers and ads included.',
+hProduct:'1 · Your product',lName:'Product name',lCur:'Currency',lQty:'Orders to estimate',lPrice:'Selling price (per order)',lCost:'Product cost (per order)',
+hFees:'2 · Fees & costs',lPreset:'Platform preset (rates change — always edit to match your seller centre)',presetCustom:'Custom',
+lComm:'Commission %',lTrans:'Transaction %',lVoucher:'Voucher / discount %',lShip:'Shipping you pay',lPack:'Packaging',lAds:'Ads per order',
+lRet:'Returns / failed delivery %',lOther:'Other cost per order',
+liteNote:'Free Lite limit: one product at a time, and your last numbers are remembered on this device. Saving many products, backup export/import and the full tool set are in the paid version.',
+hResult:'Your real profit',lNet:'NET PROFIT PER ORDER',lMargin:'PROFIT MARGIN',lRoi:'RETURN ON COST',lBe:'BREAK-EVEN PRICE',lP20:'PRICE FOR 20% MARGIN',lTotal:'TOTAL PROFIT (EST.)',lRecv:'YOU RECEIVE / ORDER',
+howNote:'How it works: fees and vouchers are charged on the selling price. Returns are estimated as that share of orders losing product + shipping + packaging cost. Planning estimate only, not accounting or tax advice — check your platform fee schedule.',
+copyBtn:'📋 Copy profit summary',copied:'Copied ✓',shareBtn:'🎁 Share with a seller friend (copy invite)',
+vLoss:'🔴 Losing money on every order. Raise the price to at least ',vLoss2:' or cut costs before running ads.',
+vThin:'🟡 Thin margin. One return or ad spike wipes it out. Try pricing near ',vThin2:' for a safer 20% margin.',
+vOk:'🟢 Healthy margin. This product can survive normal fees, returns and some ads.',
+vStrong:'🚀 Strong margin. Consider scaling ads slowly and watch ad cost per order.',
+rows:['Selling price','Platform fees & vouchers','Product cost','Shipping you pay','Packaging','Ads per order','Other costs','Expected return losses','Net profit / order'],
+upTitle:'⭐ Free Lite vs full version',upBody:'This free Lite is real and usable for one product at a time, with full fee/return maths and break-even pricing. The paid version lets you save many products, export/import backups, and includes the other seller tools. One-time payment, no subscription, no cloud sync — data stays on your device in both versions.',
+upBtn:'See SEA Seller Starter Pack ($29) →',upBtn2:'See SEA Growth Bundle ($39, 3 tools) →',
+foot:'Works offline • No account • Data stays on this device only • Free demos: '+SHOWCASE},
+zh:{badge:'免费 LITE • 离线 • 无订阅',title:'发货前，先算清真实利润。📦',
+sub:'给东南亚 Shopee、TikTok Shop、Lazada 与 Facebook 卖家。免费版一次算一个产品，平台费、运费、优惠券、广告费都算进去。',
+hProduct:'1 · 你的产品',lName:'产品名',lCur:'货币',lQty:'估算订单数',lPrice:'售价（每单）',lCost:'产品成本（每单）',
+hFees:'2 · 费用与成本',lPreset:'平台预设（费率会变，请按卖家中心实际费率修改）',presetCustom:'自定义',
+lComm:'佣金 %',lTrans:'交易费 %',lVoucher:'优惠券/折扣 %',lShip:'你承担的运费',lPack:'包装费',lAds:'每单广告费',
+lRet:'退货/派送失败 %',lOther:'每单其他成本',
+liteNote:'免费版限制：一次算一个产品，上次填写的数字会记在本设备。保存多个产品、备份导出/导入和全套工具在付费版里。',
+hResult:'你的真实利润',lNet:'每单净利润',lMargin:'利润率',lRoi:'成本回报率',lBe:'保本价',lP20:'20% 利润率定价',lTotal:'总利润（估算）',lRecv:'每单到手',
+howNote:'计算方式：平台费和优惠券按售价收取；退货按该比例订单损失产品+运费+包装估算。仅为规划估算，不是会计或税务建议，请核对平台实际费率。',
+copyBtn:'📋 复制利润摘要',copied:'已复制 ✓',shareBtn:'🎁 分享给卖家朋友（复制邀请文案）',
+vLoss:'🔴 每单都在亏钱。先把价格提到至少 ',vLoss2:' 或降低成本，再投广告。',
+vThin:'🟡 利润很薄，一次退货或广告涨价就吃光。试试定价接近 ',vThin2:'，达到更安全的 20% 利润率。',
+vOk:'🟢 利润健康，能扛住正常平台费、退货和适量广告。',
+vStrong:'🚀 利润强劲，可慢慢加大广告，同时盯住每单广告成本。',
+rows:['售价','平台费与优惠券','产品成本','你承担的运费','包装费','每单广告费','其他成本','预计退货损失','每单净利润'],
+upTitle:'⭐ 免费版与完整版区别',upBody:'这个免费 Lite 真实可用：一次算一个产品，费用/退货计算和保本价齐全。付费版可保存多个产品、备份导出/导入，并包含其他卖家工具。一次付费、无订阅、无云同步——两个版本数据都只存在你的设备上。',
+upBtn:'查看 SEA Seller Starter Pack（$29）→',upBtn2:'查看 SEA Growth Bundle（$39，3 款工具）→',
+foot:'离线可用 • 无需账号 • 数据只存在本设备 • 免费演示：'+SHOWCASE}};
+const $=id=>document.getElementById(id);
+const FIELDS=['name','cur','qty','price','cost','comm','trans','voucher','ship','pack','ads','ret','other'];
+const PRESETS={shopee:{comm:8,trans:2},tiktok:{comm:6,trans:2},lazada:{comm:8,trans:2},facebook:{comm:0,trans:0}};
+let lang='en';try{lang=localStorage.getItem('profit_lite_lang')||'en'}catch(e){}
+let lastSummary='';
+const t=()=>T[lang]||T.en;
+function toggleLang(){lang=lang==='en'?'zh':'en';try{localStorage.setItem('profit_lite_lang',lang)}catch(e){}applyLang()}
+function num(id){const v=parseFloat($(id).value);return isFinite(v)?v:0}
+function fmt(v){try{return new Intl.NumberFormat('en-US',{style:'currency',currency:$('cur').value,maximumFractionDigits:($('cur').value==='IDR'||$('cur').value==='VND')?0:2}).format(v)}catch(e){return v.toFixed(2)}}
+function copyText(txt,msg){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>alert(msg||t().copied),()=>prompt('Copy:',txt))}else prompt('Copy:',txt)}
+function shareMsg(){return 'Hi! I use Profit Calculator Lite for my shop — free, offline, no subscription. It shows my real profit per order after Shopee/TikTok fees, shipping and returns, before I ship. Try the free demos here: '+SHOWCASE+'\nIf you buy the full version, message the seller with your order screenshot and mention me — we both get a free bonus template pack, sent manually by the seller after proof. No membership, no subscription.'}
+function upgradeHTML(){const x=t();return '<section class="card upgrade"><h2>'+x.upTitle+'</h2><p class="note">'+x.upBody+'</p>'
++'<a class="btn" href="'+PACK+'" target="_blank" rel="noopener">'+x.upBtn+'</a>'
++'<a class="btn" href="'+BUNDLE+'" target="_blank" rel="noopener">'+x.upBtn2+'</a></section>'}
+function applyLang(){const x=t();document.documentElement.lang=lang==='en'?'en':'zh';
+$('langBtn').textContent=lang==='en'?'中文':'EN';
+['badge','title','subtitle','hProduct','lName','lCur','lQty','lPrice','lCost','hFees','lPreset','presetCustom','lComm','lTrans','lVoucher','lShip','lPack','lAds','lRet','lOther','liteNote','hResult','lNet','lMargin','lRoi','lBe','lP20','lTotal','lRecv','howNote','copyBtn','shareBtn','foot']
+.forEach(id=>{const key=id==='subtitle'?'sub':id;if(x[key]!==undefined)$(id).textContent=x[key]});
+$('upTop').innerHTML=upgradeHTML();$('upBottom').innerHTML=upgradeHTML();calc()}
+function calc(){const x=t();
+const price=num('price'),cost=num('cost'),qty=Math.max(1,num('qty'));
+const feePct=(num('comm')+num('trans')+num('voucher'))/100;
+const fees=price*feePct,fixed=num('ship')+num('pack')+num('ads')+num('other');
+const retLoss=(num('ret')/100)*(cost+num('ship')+num('pack'));
+const net=price-fees-cost-fixed-retLoss;
+const margin=price?net/price*100:0,roi=cost?net/cost*100:0;
+const denom=1-feePct,base=cost+fixed+retLoss;
+const be=denom>0?base/denom:NaN,p20=denom>0.2?base/(denom-0.2):NaN;
+$('net').textContent=fmt(net);$('net').className='big '+(net>0?(margin>=15?'good':'warn'):'bad');
+$('margin').textContent=margin.toFixed(1)+'%';$('roi').textContent=roi.toFixed(1)+'%';
+$('be').textContent=isFinite(be)?fmt(be):'—';$('p20').textContent=isFinite(p20)?fmt(p20):'—';
+$('total').textContent=fmt(net*qty);$('recv').textContent=fmt(price-fees);
+const v=$('verdict');
+if(net<=0){v.textContent=x.vLoss+fmt(be)+x.vLoss2;v.style.background='#fdecea'}
+else if(margin<10){v.textContent=x.vThin+fmt(p20)+x.vThin2;v.style.background='#fff6dd'}
+else if(margin<25){v.textContent=x.vOk;v.style.background='#e9f7f1'}
+else{v.textContent=x.vStrong;v.style.background='#e9f7f1'}
+const vals=[price,-fees,-cost,-num('ship'),-num('pack'),-num('ads'),-num('other'),-retLoss,net];
+$('breakdown').innerHTML=x.rows.map((r,i)=>'<tr><td>'+r+'</td><td>'+fmt(vals[i])+'</td></tr>').join('');
+lastSummary=($('name').value||'Product')+' — real profit check\nPrice: '+fmt(price)+'\nFees & vouchers: -'+fmt(fees)
++'\nAll other costs: -'+fmt(cost+fixed+retLoss)+'\nNet profit/order: '+fmt(net)+' ('+margin.toFixed(1)+'% margin)'
++'\nBreak-even price: '+(isFinite(be)?fmt(be):'—')+'\nEstimated profit on '+qty+' orders: '+fmt(net*qty);
+try{const o={};FIELDS.forEach(f=>o[f]=$(f).value);localStorage.setItem('profit_lite_draft',JSON.stringify(o))}catch(e){}}
+FIELDS.forEach(f=>$(f).addEventListener('input',calc));
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+document.querySelectorAll('#presets button').forEach(y=>y.classList.toggle('on',y===b));
+const p=PRESETS[b.dataset.p];if(p){$('comm').value=p.comm;$('trans').value=p.trans}calc()});
+$('copyBtn').onclick=()=>copyText(lastSummary);
+$('shareBtn').onclick=()=>copyText(shareMsg());
+try{const d=JSON.parse(localStorage.getItem('profit_lite_draft')||'null');if(d)FIELDS.forEach(f=>{if(d[f]!==undefined)$(f).value=d[f]})}catch(e){}
+applyLang();
+</script></body></html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LiveSell Lite — Free, Offline</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff7ed;color:#292524}
+header{background:linear-gradient(135deg,#7c2d12,#ea580c);color:#fff;padding:24px 18px 18px}
+header h1{margin:0;font-size:30px}header p{margin:6px 0 0;opacity:.94;line-height:1.5}
+.badge{display:inline-block;background:#fbbf24;color:#292524;font-weight:800;border-radius:999px;padding:5px 12px;font-size:12px;margin-bottom:10px}
+.lang{float:right;background:#fff;color:#7c2d12;border:0;border-radius:999px;padding:10px 16px;font-size:15px;font-weight:800;cursor:pointer}
+main{max-width:760px;margin:0 auto;padding:14px 14px 50px}
+.card{background:#fff;border:1px solid #fed7aa;border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.card h2{margin:0 0 10px;font-size:19px}.upgrade{background:linear-gradient(135deg,#fffbeb,#fef3c7);border:2px dashed #f59e0b}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stat{background:#fff7ed;border-radius:14px;padding:12px}.stat b{font-size:22px;display:block}.stat span{color:#78716c;font-size:13px}
+label{font-size:13px;color:#57534e;display:block;margin:8px 0 3px}
+input,select{width:100%;padding:13px;border:1.5px solid #e7e5e4;border-radius:12px;font-size:16px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.row{grid-template-columns:1fr}}
+button{border:0;border-radius:12px;padding:14px 16px;font-size:16px;font-weight:800;cursor:pointer;background:#ea580c;color:#fff;width:100%;margin-top:12px;min-height:50px}
+button.alt{background:#fff;color:#ea580c;border:2px solid #ea580c}button.small{width:auto;padding:9px 13px;font-size:14px;margin:6px 6px 0 0;min-height:42px}
+button.wa{background:#22c55e}.item{border:1px solid #f5f5f4;border-radius:14px;padding:12px;margin:10px 0;background:#fffdfa}
+.meta{color:#78716c;font-size:14px;margin-top:3px;line-height:1.5}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;background:#ffedd5;color:#9a3412}
+.pill.ok{background:#dcfce7;color:#166534}.pill.bad{background:#fee2e2;color:#991b1b}.pill.warn{background:#fef9c3;color:#854d0e}
+.note{font-size:13px;color:#78716c;line-height:1.6}a.btn{display:block;text-align:center;background:#b45309;color:#fff;text-decoration:none;border-radius:12px;padding:14px;font-weight:800;margin-top:10px}
+footer{text-align:center;color:#a8a29e;font-size:13px;padding:20px;line-height:1.7}
+</style></head><body>
+<header><button class="lang" onclick="toggleLang()" id="langBtn">中文</button>
+<span class="badge" id="badge"></span><h1 id="title"></h1><p id="subtitle"></p></header>
+<main><div id="app"></div></main>
+<footer id="foot"></footer>
+<script>
+const BUNDLE='https://contra.com/products/gLCVhJ9m-sea-growth-bundle-3-offline-tools-for-sellers';
+const PACK='https://contra.com/products/mCjy4Wxq-sea-seller-starter-pack-shopee-and-tik-tok-shop-sellers';
+const SHOWCASE='https://ykun20089188-bit.github.io/mini-app-showcase/';
+const KEY='livesell_lite_v1',LIMIT=10;
+const T={
+en:{badge:'FREE LITE • OFFLINE • NO SUBSCRIPTION',title:'LiveSell Lite',sub:'For TikTok / Facebook live sellers: capture “mine!” orders fast and confirm on WhatsApp. Free version: up to 10 orders.',
+sales:'Total live sales',captured:'Orders captured',waiting:'Waiting payment',topackN:'To pack',used:'Free slots used',
+add:'➕ Capture a live order (5 seconds)',buyer:'Buyer name *',phone:'WhatsApp / phone',item:'Item *',qty:'Qty',price:'Price each',pay:'Payment',note:'Note',notePh:'Color, size, screenshot sent...',
+addBtn:'Add order',list:'🧾 Orders',copyWa:'📋 Copy WhatsApp confirm message',togglePaid:'Toggle paid',togglePacked:'Toggle packed',del:'Delete',
+none:'No orders yet. Capture your first “mine!” above.',need:'Buyer name and item are required.',copied:'Copied! Paste it anywhere.',confirmDel:'Delete this order?',
+limitMsg:'Free Lite limit reached (10 orders). Delete an old order to add a new one, or upgrade to the full version for unlimited orders.',
+packList:'📋 Copy packing list',packCopied:'Packing list copied!',
+upTitle:'⭐ Free Lite vs full version',upBody:'This free Lite is real and usable: up to 10 orders, paid/packed tracking, WhatsApp confirm-message copy, and a packing list. The paid full version removes the 10-order limit and adds bonus message templates, backup export/import and shop settings. One-time payment, no subscription, no cloud sync — data stays on your device in both versions.',
+upBtn:'See SEA Growth Bundle ($39, 3 tools) →',upBtn2:'See SEA Seller Starter Pack ($29) →',
+share:'🎁 Share with a seller friend (copy invite)',shop:'Shop name',cur:'Currency',
+foot:'Works offline • Data stays on this device only • Free demos: '+SHOWCASE,
+paySt:{unpaid:'unpaid',paid:'paid',cod:'COD'},shipSt:{topack:'to pack',packed:'packed'}},
+zh:{badge:'免费 LITE • 离线 • 无订阅',title:'LiveSell 免费版',sub:'给 TikTok / Facebook 直播卖家：快速记下「我要」订单，用 WhatsApp 确认。免费版最多记 10 单。',
+sales:'直播总销售额',captured:'已记订单',waiting:'待付款',topackN:'待打包',used:'免费额度已用',
+add:'➕ 记录直播订单（5 秒）',buyer:'买家名字 *',phone:'WhatsApp / 电话',item:'商品 *',qty:'数量',price:'单价',pay:'付款状态',note:'备注',notePh:'颜色、尺码、已发截图…',
+addBtn:'添加订单',list:'🧾 订单列表',copyWa:'📋 复制 WhatsApp 确认文案',togglePaid:'切换已付/未付',togglePacked:'切换打包状态',del:'删除',
+none:'还没有订单，在上面记下第一单「我要」。',need:'必须填买家名字和商品。',copied:'已复制！粘贴到任意地方即可。',confirmDel:'删除这个订单？',
+limitMsg:'免费版已达上限（10 单）。删掉旧订单可继续添加，或升级完整版不限单数。',
+packList:'📋 复制打包清单',packCopied:'打包清单已复制！',
+upTitle:'⭐ 免费版与完整版区别',upBody:'这个免费 Lite 真实可用：最多 10 单、付款/打包状态、WhatsApp 确认文案复制、打包清单。付费完整版不限单数，并增加奖励消息模板、备份导出/导入和店铺设置。一次付费、无订阅、无云同步——两个版本数据都只存在你的设备上。',
+upBtn:'查看 SEA Growth Bundle（$39，3 款工具）→',upBtn2:'查看 SEA Seller Starter Pack（$29）→',
+share:'🎁 分享给卖家朋友（复制邀请文案）',shop:'店铺名',cur:'货币',
+foot:'离线可用 • 数据只存在本设备 • 免费演示：'+SHOWCASE,
+paySt:{unpaid:'未付款',paid:'已付款',cod:'货到付款'},shipSt:{topack:'待打包',packed:'已打包'}}};
+const DEF={lang:'en',shop:'My Live Shop',cur:'PHP',orders:[
+{buyer:'Maria Clara',phone:'',item:'Blue Dress M',qty:1,price:499,pay:'unpaid',ship:'topack',note:'Mine during live'},
+{buyer:'Ana Santos',phone:'',item:'Lipstick Set',qty:2,price:199,pay:'paid',ship:'packed',note:'GCash paid'}]};
+const $=id=>document.getElementById(id);
+const CUR={PHP:'₱',MYR:'RM',THB:'฿',IDR:'Rp',VND:'₫',SGD:'S$',USD:'$'};
+let S;try{S=JSON.parse(localStorage.getItem(KEY)||'null')||JSON.parse(JSON.stringify(DEF))}catch(e){S=JSON.parse(JSON.stringify(DEF))}
+const t=()=>T[S.lang]||T.en;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}
+function toggleLang(){S.lang=S.lang==='en'?'zh':'en';save()}
+function money(n){return (CUR[S.cur]||'$')+Number(n||0).toLocaleString(undefined,{maximumFractionDigits:2})}
+function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function copyText(txt,msg){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>alert(msg||t().copied),()=>prompt('Copy:',txt))}else prompt('Copy:',txt)}
+function shareMsg(){return 'Hi! I use LiveSell Lite for my live selling — free, offline, no subscription. It helps me capture “mine!” orders fast so I never lose a buyer in the comments. Try the free demos here: '+SHOWCASE+'\nIf you buy the full version, message the seller with your order screenshot and mention my shop ('+S.shop+') — we both get a free bonus template pack, sent manually by the seller after proof. No membership, no subscription.'}
+function confirmMsg(o){return 'Hi '+o.buyer+'! Thanks for ordering from '+S.shop+' 💛\n• '+o.item+' x'+o.qty+' = '+money(o.qty*o.price)+'\nPlease send your full name, address & payment screenshot here so we can pack your order. '+(o.pay==='paid'?'Payment received, thank you!':'Payment: GCash / bank / COD as agreed.')}
+function packingList(){const list=S.orders.filter(o=>o.ship==='topack').map(o=>'☐ '+o.buyer+' — '+o.item+' x'+o.qty+' ('+money(o.qty*o.price)+', '+o.pay+')').join('\n');
+copyText('PACKING LIST — '+S.shop+'\n'+(list||'Nothing to pack 🎉'),t().packCopied)}
+function addOrder(){if(S.orders.length>=LIMIT)return alert(t().limitMsg);
+const o={buyer:$('buyer').value.trim(),phone:$('phone').value.trim(),item:$('item').value.trim(),qty:+$('qty').value||1,price:+$('price').value||0,pay:$('pay').value,ship:'topack',note:$('note').value.trim()};
+if(!o.buyer||!o.item)return alert(t().need);S.orders.unshift(o);save()}
+function setF(i,f,v){S.orders[i][f]=v;save()}
+function del(i){if(confirm(t().confirmDel)){S.orders.splice(i,1);save()}}
+function upgradeHTML(){const x=t();return '<div class="card upgrade"><h2>'+x.upTitle+'</h2><p class="note">'+x.upBody+'</p>'
++'<a class="btn" href="'+BUNDLE+'" target="_blank" rel="noopener">'+x.upBtn+'</a>'
++'<a class="btn" href="'+PACK+'" target="_blank" rel="noopener">'+x.upBtn2+'</a>'
++'<button class="alt" onclick="copyText(shareMsg())">'+x.share+'</button></div>'}
+function render(){const x=t();$('badge').textContent=x.badge;$('title').textContent=x.title;$('subtitle').textContent=x.sub;
+$('langBtn').textContent=S.lang==='en'?'中文':'EN';$('foot').textContent=x.foot;document.documentElement.lang=S.lang==='en'?'en':'zh';
+const os=S.orders,sales=os.reduce((a,o)=>a+o.qty*o.price,0);
+const unpaid=os.filter(o=>o.pay==='unpaid'),topack=os.filter(o=>o.ship==='topack'),full=os.length>=LIMIT;
+$('app').innerHTML=upgradeHTML()
++'<div class="card"><div class="stats">'
++'<div class="stat"><b>'+money(sales)+'</b><span>'+x.sales+'</span></div>'
++'<div class="stat"><b>'+os.length+' / '+LIMIT+'</b><span>'+x.used+'</span></div>'
++'<div class="stat"><b>'+unpaid.length+'</b><span>'+x.waiting+'</span></div>'
++'<div class="stat"><b>'+topack.length+'</b><span>'+x.topackN+'</span></div></div>'
++(full?'<p class="pill bad">'+x.limitMsg+'</p>':'')
++'<button class="alt" onclick="packingList()">'+x.packList+'</button></div>'
++'<div class="card"><h2>'+x.add+'</h2>'
++'<div class="row"><div><label>'+x.buyer+'</label><input id="buyer" placeholder="Maria Clara"></div><div><label>'+x.phone+'</label><input id="phone" placeholder="63917..."></div></div>'
++'<div class="row"><div><label>'+x.item+'</label><input id="item" placeholder="Blue Dress M"></div><div><label>'+x.qty+'</label><input id="qty" type="number" value="1" min="1"></div></div>'
++'<div class="row"><div><label>'+x.price+'</label><input id="price" type="number" placeholder="499"></div>'
++'<div><label>'+x.pay+'</label><select id="pay">'+Object.keys(x.paySt).map(s=>'<option value="'+s+'">'+x.paySt[s]+'</option>').join('')+'</select></div></div>'
++'<label>'+x.note+'</label><input id="note" placeholder="'+x.notePh+'">'
++'<button onclick="addOrder()">'+x.addBtn+' ('+os.length+'/'+LIMIT+')</button></div>'
++'<div class="card"><h2>'+x.list+'</h2>'+(os.length?os.map((o,i)=>'<div class="item"><b>'+esc(o.buyer)+'</b> <span class="pill '+(o.pay==='paid'?'ok':o.pay==='cod'?'warn':'bad')+'">'+x.paySt[o.pay]+'</span> <span class="pill">'+x.shipSt[o.ship]+'</span>'
++'<div class="meta">'+esc(o.item)+' x'+o.qty+' = <b>'+money(o.qty*o.price)+'</b>'+(o.note?' • '+esc(o.note):'')+'</div>'
++'<button class="small wa" onclick="copyText(confirmMsg(S.orders['+i+']))">'+x.copyWa+'</button>'
++'<button class="small alt" onclick="setF('+i+',\'pay\',S.orders['+i+'].pay===\'paid\'?\'unpaid\':\'paid\')">'+x.togglePaid+'</button>'
++'<button class="small alt" onclick="setF('+i+',\'ship\',S.orders['+i+'].ship===\'topack\'?\'packed\':\'topack\')">'+x.togglePacked+'</button>'
++'<button class="small alt" onclick="del('+i+')">'+x.del+'</button></div>').join(''):'<p class="note">'+x.none+'</p>')+'</div>'
++'<div class="card"><div class="row"><div><label>'+x.shop+'</label><input value="'+esc(S.shop)+'" onchange="S.shop=this.value;save()"></div>'
++'<div><label>'+x.cur+'</label><select onchange="S.cur=this.value;save()">'+Object.keys(CUR).map(c=>'<option '+(S.cur===c?'selected':'')+'>'+c+'</option>').join('')+'</select></div></div></div>'
++upgradeHTML()}
+render();
+</script></body></html>

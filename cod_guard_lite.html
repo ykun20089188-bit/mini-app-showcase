@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COD Guard Lite — Free, Offline</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff7ed;color:#292524}
+header{background:linear-gradient(135deg,#14532d,#16a34a);color:#fff;padding:24px 18px 18px}
+header h1{margin:0;font-size:30px}header p{margin:6px 0 0;opacity:.94;line-height:1.5}
+.badge{display:inline-block;background:#fbbf24;color:#292524;font-weight:800;border-radius:999px;padding:5px 12px;font-size:12px;margin-bottom:10px}
+.lang{float:right;background:#fff;color:#14532d;border:0;border-radius:999px;padding:10px 16px;font-size:15px;font-weight:800;cursor:pointer}
+main{max-width:760px;margin:0 auto;padding:14px 14px 50px}
+.card{background:#fff;border:1px solid #fed7aa;border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.card h2{margin:0 0 10px;font-size:19px}.upgrade{background:linear-gradient(135deg,#fffbeb,#fef3c7);border:2px dashed #f59e0b}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stat{background:#fff7ed;border-radius:14px;padding:12px}.stat b{font-size:22px;display:block}.stat span{color:#78716c;font-size:13px}
+label{font-size:13px;color:#57534e;display:block;margin:8px 0 3px}
+input,select{width:100%;padding:13px;border:1.5px solid #e7e5e4;border-radius:12px;font-size:16px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.row{grid-template-columns:1fr}}
+button{border:0;border-radius:12px;padding:14px 16px;font-size:16px;font-weight:800;cursor:pointer;background:#16a34a;color:#fff;width:100%;margin-top:12px;min-height:50px}
+button.alt{background:#fff;color:#16a34a;border:2px solid #16a34a}button.small{width:auto;padding:9px 13px;font-size:14px;margin:6px 6px 0 0;min-height:42px}
+button.wa{background:#22c55e}.item{border:1px solid #f5f5f4;border-radius:14px;padding:12px;margin:10px 0;background:#fffdfa}
+.meta{color:#78716c;font-size:14px;margin-top:3px;line-height:1.5}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;background:#ffedd5;color:#9a3412}
+.pill.ok{background:#dcfce7;color:#166534}.pill.bad{background:#fee2e2;color:#991b1b}.pill.warn{background:#fef9c3;color:#854d0e}
+.note{font-size:13px;color:#78716c;line-height:1.6}a.btn{display:block;text-align:center;background:#b45309;color:#fff;text-decoration:none;border-radius:12px;padding:14px;font-weight:800;margin-top:10px}
+footer{text-align:center;color:#a8a29e;font-size:13px;padding:20px;line-height:1.7}
+</style></head><body>
+<header><button class="lang" onclick="toggleLang()" id="langBtn">中文</button>
+<span class="badge" id="badge"></span><h1 id="title"></h1><p id="subtitle"></p></header>
+<main><div id="app"></div></main>
+<footer id="foot"></footer>
+<script>
+const BUNDLE='https://contra.com/products/gLCVhJ9m-sea-growth-bundle-3-offline-tools-for-sellers';
+const PACK='https://contra.com/products/mCjy4Wxq-sea-seller-starter-pack-shopee-and-tik-tok-shop-sellers';
+const SHOWCASE='https://ykun20089188-bit.github.io/mini-app-showcase/';
+const KEY='codguard_lite_v1',LIMIT=10;
+const T={
+en:{badge:'FREE LITE • OFFLINE • NO SUBSCRIPTION',title:'COD Guard Lite',sub:'Confirm COD orders before shipping and see what refused parcels really cost you. Free version: up to 10 parcels.',
+rate:'COD success rate',lost:'Lost to returns',net:'Net after returns',transit:'Parcels in transit',used:'Free slots used',
+add:'➕ Add COD parcel',buyer:'Buyer *',phone:'Phone / WhatsApp',area:'Area / city',status:'Status',amount:'COD amount',cost:'Product cost',ship:'Shipping fee',ret:'Return fee',addBtn:'Add parcel',
+list:'📦 Parcels',copyWa:'📋 Copy WhatsApp confirm message',del:'Delete',none:'No parcels yet. Add your first one above.',
+needBuyer:'Buyer name is required.',copied:'Copied! Paste it into WhatsApp.',confirmDel:'Delete this parcel?',
+limitMsg:'Free Lite limit reached (10 parcels). Delete an old parcel to add a new one, or upgrade to the full version for unlimited parcels.',
+upTitle:'⭐ Free Lite vs full version',upBody:'This free Lite is real and usable: up to 10 parcels, status tracking, WhatsApp confirm-message copy, and return-loss stats. The paid full version removes the 10-parcel limit and adds repeat-bogus-buyer risk flags, bonus templates, backup export/import and shop settings. One-time payment, no subscription, no cloud sync — data stays on your device in both versions.',
+upBtn:'See SEA Growth Bundle ($39, 3 tools) →',upBtn2:'See SEA Seller Starter Pack ($29) →',
+share:'🎁 Share with a seller friend (copy invite)',shop:'Shop name',cur:'Currency',
+foot:'Works offline • Data stays on this device only • Free demos: '+SHOWCASE,
+st:{pending:'pending',confirmed:'confirmed',shipped:'shipped',delivered:'delivered',returned:'returned',refused:'refused'},
+lostWord:'lost'},
+zh:{badge:'免费 LITE • 离线 • 无订阅',title:'COD Guard 免费版',sub:'发货前先确认货到付款订单，看清拒收包裹到底亏多少钱。免费版最多记 10 单。',
+rate:'COD 成功率',lost:'退货亏损',net:'扣退货后净额',transit:'在途包裹',used:'免费额度已用',
+add:'➕ 新增 COD 包裹',buyer:'买家 *',phone:'电话 / WhatsApp',area:'地区 / 城市',status:'状态',amount:'COD 金额',cost:'产品成本',ship:'运费',ret:'退回费',addBtn:'添加包裹',
+list:'📦 包裹列表',copyWa:'📋 复制 WhatsApp 确认文案',del:'删除',none:'还没有包裹，在上面添加第一单。',
+needBuyer:'必须填买家名字。',copied:'已复制！粘贴到 WhatsApp 即可。',confirmDel:'删除这个包裹？',
+limitMsg:'免费版已达上限（10 单）。删掉旧包裹可继续添加，或升级完整版不限单数。',
+upTitle:'⭐ 免费版与完整版区别',upBody:'这个免费 Lite 真实可用：最多 10 单、状态跟踪、WhatsApp 确认文案复制、退货亏损统计。付费完整版不限单数，并增加重复拒收买家风险标记、奖励模板、备份导出/导入和店铺设置。一次付费、无订阅、无云同步——两个版本数据都只存在你的设备上。',
+upBtn:'查看 SEA Growth Bundle（$39，3 款工具）→',upBtn2:'查看 SEA Seller Starter Pack（$29）→',
+share:'🎁 分享给卖家朋友（复制邀请文案）',shop:'店铺名',cur:'货币',
+foot:'离线可用 • 数据只存在本设备 • 免费演示：'+SHOWCASE,
+st:{pending:'待确认',confirmed:'已确认',shipped:'已发货',delivered:'已签收',returned:'已退回',refused:'已拒收'},
+lostWord:'亏损'}};
+const DEF={lang:'en',shop:'My Shop',cur:'PHP',parcels:[
+{buyer:'Juan Dela Cruz',phone:'',area:'Quezon City',amount:899,cost:420,ship:80,ret:80,status:'shipped'},
+{buyer:'Rosa Lim',phone:'',area:'Cebu',amount:649,cost:300,ship:95,ret:95,status:'returned'},
+{buyer:'Ken Tan',phone:'',area:'Kuala Lumpur',amount:1200,cost:600,ship:90,ret:90,status:'delivered'}]};
+const $=id=>document.getElementById(id);
+const CUR={PHP:'₱',MYR:'RM',THB:'฿',IDR:'Rp',VND:'₫',SGD:'S$',USD:'$'};
+let S;try{S=JSON.parse(localStorage.getItem(KEY)||'null')||JSON.parse(JSON.stringify(DEF))}catch(e){S=JSON.parse(JSON.stringify(DEF))}
+const t=()=>T[S.lang]||T.en;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}
+function toggleLang(){S.lang=S.lang==='en'?'zh':'en';save()}
+function money(n){return (CUR[S.cur]||'$')+Number(n||0).toLocaleString(undefined,{maximumFractionDigits:2})}
+function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function copyText(txt,msg){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>alert(msg||t().copied),()=>prompt('Copy:',txt))}else prompt('Copy:',txt)}
+function shareMsg(){return 'Hi! I use COD Guard Lite for my shop — free, offline, no subscription. It helps me confirm COD orders before shipping so I lose less on refused parcels. Try the free demos here: '+SHOWCASE+'\nIf you buy the full version, message the seller with your order screenshot and mention my shop ('+S.shop+') — we both get a free bonus template pack, sent manually by the seller after proof. No membership, no subscription.'}
+function confirmMsg(p){return 'Hi '+p.buyer+'! Confirming your COD order from '+S.shop+' 📦\nTotal to prepare: '+money(p.amount)+'\nArea: '+(p.area||'-')+'\nPlease reply YES + your complete address, and keep your phone open on delivery day. Thank you!'}
+function addP(){if(S.parcels.length>=LIMIT)return alert(t().limitMsg);
+const p={buyer:$('buyer').value.trim(),phone:$('phone').value.trim(),area:$('area').value.trim(),amount:+$('amount').value||0,cost:+$('cost').value||0,ship:+$('ship').value||0,ret:+$('ret').value||0,status:$('status').value};
+if(!p.buyer)return alert(t().needBuyer);S.parcels.unshift(p);save()}
+function setF(i,v){S.parcels[i].status=v;save()}
+function del(i){if(confirm(t().confirmDel)){S.parcels.splice(i,1);save()}}
+function upgradeHTML(){const x=t();return '<div class="card upgrade"><h2>'+x.upTitle+'</h2><p class="note">'+x.upBody+'</p>'
++'<a class="btn" href="'+BUNDLE+'" target="_blank" rel="noopener">'+x.upBtn+'</a>'
++'<a class="btn" href="'+PACK+'" target="_blank" rel="noopener">'+x.upBtn2+'</a>'
++'<button class="alt" onclick="copyText(shareMsg())">'+x.share+'</button></div>'}
+function render(){const x=t();$('badge').textContent=x.badge;$('title').textContent=x.title;$('subtitle').textContent=x.sub;
+$('langBtn').textContent=S.lang==='en'?'中文':'EN';$('foot').textContent=x.foot;document.documentElement.lang=S.lang==='en'?'en':'zh';
+const ps=S.parcels,done=ps.filter(p=>['delivered','returned','refused'].includes(p.status));
+const ok=ps.filter(p=>p.status==='delivered'),bad=ps.filter(p=>['returned','refused'].includes(p.status));
+const rate=done.length?Math.round(ok.length/done.length*100):100;
+const loss=bad.reduce((a,p)=>a+p.ship+p.ret,0),net=ok.reduce((a,p)=>a+(p.amount-p.cost-p.ship),0)-loss;
+const full=ps.length>=LIMIT;
+$('app').innerHTML=upgradeHTML()
++'<div class="card"><div class="stats">'
++'<div class="stat"><b>'+rate+'%</b><span>'+x.rate+'</span></div>'
++'<div class="stat"><b>'+money(loss)+'</b><span>'+x.lost+'</span></div>'
++'<div class="stat"><b>'+money(net)+'</b><span>'+x.net+'</span></div>'
++'<div class="stat"><b>'+ps.length+' / '+LIMIT+'</b><span>'+x.used+'</span></div></div>'
++(full?'<p class="pill bad">'+x.limitMsg+'</p>':'')+'</div>'
++'<div class="card"><h2>'+x.add+'</h2>'
++'<div class="row"><div><label>'+x.buyer+'</label><input id="buyer"></div><div><label>'+x.phone+'</label><input id="phone" placeholder="63917..."></div></div>'
++'<div class="row"><div><label>'+x.area+'</label><input id="area"></div><div><label>'+x.status+'</label><select id="status">'
++Object.keys(x.st).map(s=>'<option value="'+s+'">'+x.st[s]+'</option>').join('')+'</select></div></div>'
++'<div class="row"><div><label>'+x.amount+'</label><input id="amount" type="number"></div><div><label>'+x.cost+'</label><input id="cost" type="number"></div></div>'
++'<div class="row"><div><label>'+x.ship+'</label><input id="ship" type="number"></div><div><label>'+x.ret+'</label><input id="ret" type="number"></div></div>'
++'<button onclick="addP()">'+x.addBtn+' ('+ps.length+'/'+LIMIT+')</button></div>'
++'<div class="card"><h2>'+x.list+'</h2>'+(ps.length?ps.map((p,i)=>'<div class="item"><b>'+esc(p.buyer)+'</b> <span class="pill '+(p.status==='delivered'?'ok':['returned','refused'].includes(p.status)?'bad':'warn')+'">'+x.st[p.status]+'</span>'
++'<div class="meta">'+esc(p.area)+' • COD '+money(p.amount)+' • '+x.cost+' '+money(p.cost)+' • '+x.ship+' '+money(p.ship)
++(['returned','refused'].includes(p.status)?' • <b>'+x.lostWord+' '+money(p.ship+p.ret)+'</b>':'')+'</div>'
++'<button class="small wa" onclick="copyText(confirmMsg(S.parcels['+i+']))">'+x.copyWa+'</button>'
++['confirmed','shipped','delivered','returned','refused'].map(s=>'<button class="small alt" onclick="setF('+i+',\''+s+'\')">'+x.st[s]+'</button>').join('')
++'<button class="small alt" onclick="del('+i+')">'+x.del+'</button></div>').join(''):'<p class="note">'+x.none+'</p>')+'</div>'
++'<div class="card"><div class="row"><div><label>'+x.shop+'</label><input value="'+esc(S.shop)+'" onchange="S.shop=this.value;save()"></div>'
++'<div><label>'+x.cur+'</label><select onchange="S.cur=this.value;save()">'+Object.keys(CUR).map(c=>'<option '+(S.cur===c?'selected':'')+'>'+c+'</option>').join('')+'</select></div></div></div>'
++upgradeHTML()}
+render();
+</script></body></html>
