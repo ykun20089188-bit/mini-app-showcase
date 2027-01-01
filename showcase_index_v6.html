@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Custom Offline Mini Apps — One File, No Server, No Monthly Fees</title>
+<meta name="description" content="Custom offline mini web apps for small businesses: inventory trackers, habit trackers, quote calculators. One single HTML file, works offline, no server, no monthly fees.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.6}
+.wrap{max-width:960px;margin:0 auto;padding:24px 20px 60px}
+header{text-align:center;padding:56px 0 36px}
+.badge{display:inline-block;background:#1e293b;color:#38bdf8;border:1px solid #334155;border-radius:999px;padding:4px 14px;font-size:13px;letter-spacing:.04em;margin-bottom:18px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.2;color:#f8fafc}
+h1 span{color:#38bdf8}
+.sub{max-width:640px;margin:18px auto 0;color:#94a3b8;font-size:17px}
+.cta{display:inline-block;margin-top:28px;background:#1dbf73;color:#fff;font-weight:700;font-size:17px;text-decoration:none;padding:14px 32px;border-radius:10px}
+.cta:hover{background:#19a463}
+.cta-note{display:block;margin-top:10px;color:#64748b;font-size:13px}
+h2{font-size:24px;color:#f8fafc;margin:48px 0 6px}
+.lead{color:#94a3b8;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:24px;display:flex;flex-direction:column}
+.card .icon{font-size:34px;margin-bottom:12px}
+.card h3{color:#f8fafc;font-size:19px;margin-bottom:8px}
+.card p{color:#94a3b8;font-size:15px;flex:1}
+.card ul{color:#cbd5e1;font-size:14px;margin:14px 0 18px 18px}
+.card a{display:inline-block;text-align:center;background:#0ea5e9;color:#fff;font-weight:600;text-decoration:none;padding:11px 18px;border-radius:9px}
+.card a:hover{background:#0284c7}
+.tag{background:#38bdf8;color:#0f172a;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;vertical-align:middle}
+.cta.alt{background:#0ea5e9;margin-left:10px}
+.cta.alt:hover{background:#0284c7}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:8px}
+.feat{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:20px}
+.feat h3{color:#f8fafc;font-size:16px;margin-bottom:6px}
+.feat p{color:#94a3b8;font-size:14px}
+.steps{counter-reset:step;margin-top:8px}
+.step{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid #1e293b}
+.step:last-child{border-bottom:none}
+.step b{flex:none;width:34px;height:34px;border-radius:50%;background:#0ea5e9;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px}
+.step p{color:#cbd5e1}
+.step p strong{color:#f8fafc}
+.price{text-align:center;background:#1e293b;border:1px solid #334155;border-radius:14px;padding:32px 24px;margin-top:48px}
+.price .amount{font-size:20px;color:#f8fafc}
+.price .amount strong{color:#38bdf8;font-size:28px}
+footer{text-align:center;color:#64748b;font-size:13px;margin-top:48px}
+footer a{color:#38bdf8}
+.langbar{position:sticky;top:0;z-index:9;text-align:right;padding:12px 0}.langbar button{background:#1e293b;color:#e2e8f0;border:1px solid #38bdf8;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer}.freebox{border:2px solid #1dbf73;background:linear-gradient(160deg,#052e22,#0f172a);border-radius:16px;padding:28px 24px;margin:8px 0 8px}
+.freebox h2{margin-top:0;color:#4ade80}
+.freebox .lead{color:#bbf7d0}
+.card.free{border-color:#1dbf73;background:#0b2e25}
+.card.free a{background:#1dbf73}
+.card.free a:hover{background:#19a463}
+.tag.free-tag{background:#1dbf73;color:#052e16}
+.cta.free-cta{background:#f59e0b;color:#1c1005}
+.cta.free-cta:hover{background:#d97706}
+.fine{color:#94a3b8;font-size:13px;margin-top:16px}
+.bundle{border-color:#38bdf8;background:linear-gradient(160deg,#1e293b,#0c2a3f)}
+
+/* v6 brand banner + social links */
+.brandbanner{margin:8px 0 4px;border-radius:18px;overflow:hidden;border:1px solid #164e5e;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.brandbanner img{display:block;width:100%;height:auto}
+.socialrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:16px 0 2px}
+.socialrow .social-label{color:#94a3b8;font-size:14px;font-weight:600}
+.socialrow a{display:inline-flex;align-items:center;gap:7px;background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:999px;padding:9px 18px;font-size:15px;font-weight:700;text-decoration:none;transition:border-color .15s,background .15s}
+.socialrow a:hover{background:#243349;border-color:#38bdf8;color:#fff}
+.socialrow a .dot{width:9px;height:9px;border-radius:50%;flex:none}
+.socialrow a.fb .dot{background:#1877f2}
+.socialrow a.tt .dot{background:#fe2c55}
+.socialrow a.yt .dot{background:#ff0000}
+@media(max-width:560px){.socialrow a{padding:8px 14px;font-size:14px}.brandbanner{border-radius:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brandbanner"><img src="fb_cover_v2.jpg" alt="Offline Tools for Small Sellers — no monthly fee, works offline, free trial" loading="eager"></div>
+<nav class="socialrow" aria-label="Social links">
+  <span class="social-label" data-en="Follow &amp; watch demos:" data-zh="关注我，看演示视频：">Follow &amp; watch demos:</span>
+  <a class="fb" href="https://www.facebook.com/profile.php?id=61597452793216" target="_blank" rel="noopener"><span class="dot"></span><span data-en="Facebook" data-zh="Facebook 主页">Facebook</span></a>
+  <a class="tt" href="https://www.tiktok.com/@ykun_008" target="_blank" rel="noopener"><span class="dot"></span><span data-en="TikTok @ykun_008" data-zh="TikTok @ykun_008">TikTok @ykun_008</span></a>
+  <a class="yt" href="https://youtube.com/shorts/Yi5ujrAZR5E" target="_blank" rel="noopener"><span class="dot"></span><span data-en="YouTube demo" data-zh="YouTube 演示">YouTube demo</span></a>
+</nav>
+<div class="langbar"><button id="langBtn" onclick="toggleLang()">中文 / EN</button></div>
+
+<header>
+  <span class="badge">CUSTOM MINI WEB APPS</span>
+  <h1>Your idea, turned into a <span>working app</span> — in one single file</h1>
+  <p class="sub">I build custom offline mini web apps for small businesses and individuals: inventory trackers, booking tools, habit trackers and quote calculators. No server, no installation, no monthly fees — and your data stays on your own device.</p>
+  <a class="cta" href="http://www.fiverr.com/s/wbDYEZD">Order custom on Fiverr →</a><a class="cta alt" href="https://contra.com/kun_yang_ncr8lvpm/products">Shop ready-made on Contra →</a>
+  <a class="cta free-cta" href="#free-trial" data-en="🎁 Try 3 tools FREE first ↓" data-zh="🎁 先免费试用 3 款工具 ↓">🎁 Try 3 tools FREE first ↓</a>
+  <span class="cta-note">Message me first with what your tool should do — I'll confirm the price and delivery time before you order.</span>
+</header>
+
+
+<section class="freebox" id="free-trial">
+<h2 data-en="🎁 FREE trial — try before you buy, no sign-up" data-zh="🎁 免费试用 — 先试后买，无需注册">🎁 FREE trial — try before you buy, no sign-up</h2>
+<p class="lead" data-en="Real working free versions for SEA sellers. Open one on your phone right now and use it with your real orders. No account, no card, works offline. Data stays on your device." data-zh="给东南亚卖家的真实可用免费版。现在就用手机打开，拿真实订单试。无需账号、无需绑卡、离线可用，数据只存在你的设备上。">Real working free versions for SEA sellers. Open one on your phone right now and use it with your real orders. No account, no card, works offline. Data stays on your device.</p>
+<div class="grid">
+  <div class="card free"><div class="icon">🛡️</div><h3>COD Guard <span class="tag free-tag" data-en="FREE · up to 10 orders" data-zh="免费 · 最多10单">FREE · up to 10 orders</span></h3><p data-en="⭐ Featured: track COD orders, copy a WhatsApp confirmation message before shipping, and see your success rate and refused-parcel losses. Free version holds up to 10 orders. Full version: unlimited orders, repeat-refuser risk flags, backup export/import." data-zh="⭐ 主打：记录 COD 订单，发货前复制 WhatsApp 确认文案，看成功率和拒收亏损。免费版最多记 10 单。完整版：不限单数、重复拒收买家风险标记、备份导出/导入。">⭐ Featured: track COD orders, copy a WhatsApp confirmation message before shipping, and see your success rate and refused-parcel losses. Free version holds up to 10 orders. Full version: unlimited orders, repeat-refuser risk flags, backup export/import.</p><a href="cod_guard_lite.html" data-en="Open COD Guard FREE →" data-zh="免费打开 COD Guard →">Open COD Guard FREE →</a></div>
+  <div class="card free"><div class="icon">🧮</div><h3>Profit Calculator <span class="tag free-tag" data-en="FREE · 1 product" data-zh="免费 · 单品计算">FREE · 1 product</span></h3><p data-en="⭐ Featured: know your real profit on one product after Shopee / TikTok Shop / Lazada fees, vouchers, shipping, ads and returns — with break-even and healthy-margin prices. Free version calculates one product at a time. Full version (SEA Seller Starter Pack): save 50 products plus QR menu ordering." data-zh="⭐ 主打：算清单品真实利润，扣掉 Shopee / TikTok Shop / Lazada 费用、优惠券、运费、广告和退货，给保本价和健康利润价。免费版一次算一个产品。完整版（东南亚卖家入门包）：保存 50 个产品加 QR 菜单下单。">⭐ Featured: know your real profit on one product after Shopee / TikTok Shop / Lazada fees, vouchers, shipping, ads and returns — with break-even and healthy-margin prices. Free version calculates one product at a time. Full version (SEA Seller Starter Pack): save 50 products plus QR menu ordering.</p><a href="profit_lite.html" data-en="Open Profit Calculator FREE →" data-zh="免费打开利润计算器 →">Open Profit Calculator FREE →</a></div>
+  <div class="card free"><div class="icon">🎥</div><h3>LiveSell Order Board <span class="tag free-tag" data-en="FREE · up to 10 orders" data-zh="免费 · 最多10单">FREE · up to 10 orders</span></h3><p data-en="Record TikTok / FB Live orders in seconds, track payment and packing, copy WhatsApp confirmations and a packing list. Free version holds up to 10 orders. Full version: unlimited orders and backup export/import." data-zh="几秒记录 TikTok / FB 直播订单，跟踪付款和打包，复制 WhatsApp 确认文案和打包清单。免费版最多记 10 单。完整版：不限单数、备份导出/导入。">Record TikTok / FB Live orders in seconds, track payment and packing, copy WhatsApp confirmations and a packing list. Free version holds up to 10 orders. Full version: unlimited orders and backup export/import.</p><a href="livesell_lite.html" data-en="Open LiveSell FREE →" data-zh="免费打开 LiveSell →">Open LiveSell FREE →</a></div>
+</div>
+<p class="fine" data-en="Honest limits: free versions are capped (10 orders / 1 product), with no cloud sync and no online payment — data lives in your browser on this device, so clearing cache or changing phones can lose it. Like it? The full versions are below, one-time payment, no subscription. Questions? Message me on Fiverr or Contra before buying." data-zh="诚实说明限制：免费版有上限（10 单 / 单品计算），无云同步、无在线支付，数据存在本设备浏览器里，清缓存或换手机可能丢失。觉得好用？完整版在下方，一次付费无订阅。有问题先在 Fiverr 或 Contra 私信我再买。">Honest limits: free versions are capped (10 orders / 1 product), with no cloud sync and no online payment — data lives in your browser on this device, so clearing cache or changing phones can lose it. Like it? The full versions are below, one-time payment, no subscription. Questions? Message me on Fiverr or Contra before buying.</p>
+</section>
+
+<h2>🇵🇭🇲🇾🇹🇭 For SEA Sellers — Shopee &amp; TikTok Shop</h2>
+<p class="lead">Selling in the Philippines, Malaysia, Thailand, Indonesia or Vietnam? Know your <strong>real profit</strong> after commission, shipping, vouchers and ads — and let cafe customers order by QR straight to your WhatsApp. In your currency (₱ RM ฿ Rp ₫), on a cheap Android phone, offline, no subscription.</p>
+<div class="grid">
+  <div class="card"><div class="icon">🧮</div><h3>SEA Seller Starter Pack <span class="tag">$29 once</span></h3><p>Profit Calculator + QR Menu WhatsApp Order. Break-even price, healthy-margin price, 50 saved products, printable QR poster.</p><ul><li>Shopee / TikTok Shop / Lazada fee presets (editable)</li><li>GCash, PayMaya, Touch 'n Go, PromptPay order notes</li><li>Offline single files — no account, no monthly fee</li></ul><a href="https://contra.com/products/mCjy4Wxq-sea-seller-starter-pack-shopee-and-tik-tok-shop-sellers">Buy on Contra →</a></div>
+  <div class="card"><div class="icon">❓</div><h3>Quick answers</h3><p><strong>Exact fees?</strong> Presets are starting points — edit % to match your seller centre.<br><strong>Online payment?</strong> No — customers pay you Cash/GCash as usual; tool prepares the order.<br><strong>Cloud sync?</strong> No — data on your device, export backup before changing phones.</p><a href="https://contra.com/products/mCjy4Wxq-sea-seller-starter-pack-shopee-and-tik-tok-shop-sellers">See full details →</a></div>
+</div>
+
+
+<h2 data-en="🆕 New for SEA sellers — 8 offline tools" data-zh="🆕 东南亚卖家新工具 — 8 款离线工具">🆕 New for SEA sellers — 8 offline tools</h2>
+<p class="lead" data-en="One file each, works offline on a cheap Android phone, pay once — no subscription, no account. Honest scope: no cloud sync, no online payment; export a backup before changing phones." data-zh="每款一个文件，廉价安卓手机离线可用，一次付费无订阅无账号。诚实说明：无云同步、无在线支付，换手机前请导出备份。">One file each, works offline on a cheap Android phone, pay once — no subscription, no account. Honest scope: no cloud sync, no online payment; export a backup before changing phones.</p>
+<div class="grid">
+<div class="card shop"><div class="icon">🎥</div><h3>LiveSell Order Board <span class="tag">$19</span></h3><p data-en="TikTok & FB Live orders in one board — never lose a “mine” order again." data-zh="直播订单看板，TikTok/FB 直播订单不再丢。">TikTok & FB Live orders in one board — never lose a “mine” order again.</p><a href="https://contra.com/products/63DVDbmk-live-sell-order-board-for-tik-tok-and-fb-live-sellers" data-en="Buy on Contra →" data-zh="在 Contra 购买 →">Buy on Contra →</a></div>
+<div class="card shop"><div class="icon">🛡️</div><h3>COD Guard <span class="tag">$19</span></h3><p data-en="Stop refused COD parcels eating your profit — track risky buyers before you ship." data-zh="COD 防拒收，发货前先查高风险买家。">Stop refused COD parcels eating your profit — track risky buyers before you ship.</p><a href="https://contra.com/products/JZKrnDdT-cod-guard-stop-refused-cod-parcel-losses" data-en="Buy on Contra →" data-zh="在 Contra 购买 →">Buy on Contra →</a></div>
+<div class="card shop"><div class="icon">📒</div><h3>Daily Sales & Utang Ledger <span class="tag">$19</span></h3><p data-en="For sari-sari stores: daily sales plus utang (credit) balances, clear at a glance." data-zh="小店日销售与赊账账本，一眼看清谁欠多少。">For sari-sari stores: daily sales plus utang (credit) balances, clear at a glance.</p><a href="https://contra.com/products/XoDLCcqv-daily-sales-and-utang-ledger-for-sari-sari-stores" data-en="Buy on Contra →" data-zh="在 Contra 购买 →">Buy on Contra →</a></div>
+<div class="card shop"><div class="icon">📈</div><h3>AdROI Tracker <span class="tag">$19</span></h3><p data-en="Know if your ads actually make money before you boost again." data-zh="广告回报追踪，加推前先看真赚不赚。">Know if your ads actually make money before you boost again.</p><a href="https://contra.com/products/OUHInX5H-ad-roi-tracker-offline-ad-roi-tracker" data-en="Buy on Contra →" data-zh="在 Contra 购买 →">Buy on Contra →</a></div>
+<div class="card shop"><div class="icon">⭐</div><h3>Loyalty Stamp Card <span class="tag">$19</span></h3><p data-en="Digital stamp card that brings customers back — no app for them to install." data-zh="电子集章卡，让顾客主动回头。">Digital stamp card that brings customers back — no app for them to install.</p><a href="https://contra.com/products/Qv0896VM-loyalty-stamp-card-offline-loyalty-tracker" data-en="Buy on Contra →" data-zh="在 Contra 购买 →">Buy on Contra →</a></div>
+<div class="card shop"><div class="icon">⏰</div><h3>NoShow Guard <span class="tag">$19</span></h3><p data-en="Appointment reminders tracker — fewer no-shows, fewer empty slots." data-zh="预约防爽约，少空档少损失。">Appointment reminders tracker — fewer no-shows, fewer empty slots.</p><a href="https://contra.com/products/f2AZfOtd-no-show-guard-offline-appointment-reminder-tracker" data-en="Buy on Contra →" data-zh="在 Contra 购买 →">Buy on Contra →</a></div>
+<div class="card shop"><div class="icon">🥛</div><h3>Expiry Guard <span class="tag">$19</span></h3><p data-en="Expiry-date tracker so stock sells before it spoils." data-zh="保质期提醒，货在过期前卖掉。">Expiry-date tracker so stock sells before it spoils.</p><a href="https://contra.com/products/3KDNOvUL-expiry-guard-offline-expiry-date-tracker" data-en="Buy on Contra →" data-zh="在 Contra 购买 →">Buy on Contra →</a></div>
+<div class="card shop"><div class="icon">💳</div><h3>Hulugan Tracker <span class="tag">$19</span></h3><p data-en="Installment (hulugan) tracker — who paid, who is due, who is late." data-zh="分期收款追踪，谁付了谁逾期一目了然。">Installment (hulugan) tracker — who paid, who is due, who is late.</p><a href="https://contra.com/products/TtVtfaUx-hulugan-tracker-offline-installment-tracker" data-en="Buy on Contra →" data-zh="在 Contra 购买 →">Buy on Contra →</a></div>
+<div class="card shop bundle"><div class="icon">🎁</div><h3>SEA Growth Bundle (3 tools) <span class="tag">$39</span></h3><p data-en="LiveSell + COD Guard + Utang Ledger together — one platform fee instead of three." data-zh="直播订单 + COD防拒收 + 赊账账本合集，只付一次平台费。">LiveSell + COD Guard + Utang Ledger together — one platform fee instead of three.</p><a href="https://contra.com/products/gLCVhJ9m-sea-growth-bundle-3-offline-tools-for-sellers" data-en="Buy bundle on Contra →" data-zh="在 Contra 买合集 →">Buy bundle on Contra →</a></div>
+<div class="card shop bundle"><div class="icon">🧰</div><h3>SEA Tools 5-Bundle <span class="tag">$49</span></h3><p data-en="AdROI + Stamp Card + NoShow Guard + Expiry Guard + Hulugan — five tools, one checkout." data-zh="广告回报 + 集章卡 + 防爽约 + 保质期 + 分期追踪，五款一次结账。">AdROI + Stamp Card + NoShow Guard + Expiry Guard + Hulugan — five tools, one checkout.</p><a href="https://contra.com/products/kKwwAMgK-sea-tools-5-bundle-5-offline-mini-apps" data-en="Buy bundle on Contra →" data-zh="在 Contra 买合集 →">Buy bundle on Contra →</a></div>
+</div>
+
+<h2 data-en="🛠️ 8 More Seller Tools — new offline tools" data-zh="🛠️ 8 款卖家新工具 — 离线工具">🛠️ 8 More Seller Tools — new offline tools</h2>
+<p class="lead" data-en="Eight more one-file tools for everyday seller headaches: returns, supplier prices, packing mistakes, stock-outs, price tags, staff pay, reviews and daily cash. Pay once, works offline, no subscription, no account. Honest scope: no cloud sync, no online payment; export a backup before changing phones." data-zh="再加 8 款单文件工具，解决卖家日常麻烦：退货、供应商比价、打包错发、断货、价签、员工工资、好评和日结对账。一次付费、离线可用、无订阅无账号。诚实说明：无云同步、无在线支付，换手机前请导出备份。">Eight more one-file tools for everyday seller headaches: returns, supplier prices, packing mistakes, stock-outs, price tags, staff pay, reviews and daily cash. Pay once, works offline, no subscription, no account. Honest scope: no cloud sync, no online payment; export a backup before changing phones.</p>
+<div class="grid">
+<div class="card shop"><div class="icon">↩️</div><h3>Return &amp; Refund Tracker <span class="tag">$19</span></h3><p data-en="See exactly how much returns cost you — return rate, refund + shipping losses, top reasons and products." data-zh="退货退款追踪：退货率、退款加运费损失、退货原因和商品排行一目了然。">See exactly how much returns cost you — return rate, refund + shipping losses, top reasons and products.</p><a href="https://contra.com/products/01rfudl7-return-and-refund-tracker-offline-for-shopeetik-tokfb-sellers" data-en="Buy on Contra →" data-zh="在 Contra 购买 →">Buy on Contra →</a></div>
+<div class="card shop"><div class="icon">🏷️</div><h3>Supplier Price Compare <span class="tag">$19</span></h3><p data-en="True landed cost per piece for every supplier — cheapest, fastest and best-value picks, shipping included." data-zh="供应商比价：算清到岸单件成本，自动推荐最便宜、最快和综合最好。">True landed cost per piece for every supplier — cheapest, fastest and best-value picks, shipping included.</p><a href="https://contra.com/products/F9nnCiCF-supplier-price-compare-true-landed-cost-per-piece-offline" data-en="Buy on Contra →" data-zh="在 Contra 购买 →">Buy on Contra →</a></div>
+<div class="card shop"><div class="icon">📦</div><h3>Packing Checklist <span class="tag">$19</span></h3><p data-en="Tick every item before sealing the parcel — unfinished orders are blocked and flagged, no more wrong shipments." data-zh="打包核对防错发：逐项勾选，没勾完拦截标红，防漏发错发。">Tick every item before sealing the parcel — unfinished orders are blocked and flagged, no more wrong shipments.</p><a href="https://contra.com/products/h0LuheEE-packing-checklist-pack-right-ship-right-offline" data-en="Buy on Contra →" data-zh="在 Contra 购买 →">Buy on Contra →</a></div>
+<div class="card shop"><div class="icon">🔔</div><h3>Reorder Reminder <span class="tag">$19</span></h3><p data-en="Reorder points from your daily sales and lead time, with stock-out dates and suggested order quantities." data-zh="补货提醒：按日均销量和交期算补货点，预警断货日期和建议补货量。">Reorder points from your daily sales and lead time, with stock-out dates and suggested order quantities.</p><a href="https://contra.com/products/JUoztNYA-reorder-reminder-never-run-out-of-stock-offline" data-en="Buy on Contra →" data-zh="在 Contra 购买 →">Buy on Contra →</a></div>
+<div class="card shop"><div class="icon">🖨️</div><h3>Price Tag Maker <span class="tag">$19</span></h3><p data-en="Sale tags and promo labels with automatic discount % — 4 templates, 3 sizes, print a full sheet at once." data-zh="价签促销标签：自动算折扣，4 种模板 3 种尺寸，一页打印多个。">Sale tags and promo labels with automatic discount % — 4 templates, 3 sizes, print a full sheet at once.</p><a href="https://contra.com/products/HxDecBqe-price-tag-maker-sale-tags-and-promo-labels-offline-one-file" data-en="Buy on Contra →" data-zh="在 Contra 购买 →">Buy on Contra →</a></div>
+<div class="card shop"><div class="icon">👥</div><h3>Staff Attendance &amp; Commission <span class="tag">$19</span></h3><p data-en="Clock in/out, late marks, sales commission and cash advances — weekly and monthly pay totals done for you." data-zh="员工考勤与提成：签到签退算工时、迟到、提成、预支，周/月工资自动汇总。">Clock in/out, late marks, sales commission and cash advances — weekly and monthly pay totals done for you.</p><a href="https://contra.com/products/zDU3yoRg-staff-attendance-and-commission-payroll-helper-offline" data-en="Buy on Contra →" data-zh="在 Contra 购买 →">Buy on Contra →</a></div>
+<div class="card shop"><div class="icon">⭐</div><h3>Review Collector <span class="tag">$19</span></h3><p data-en="4 ready-to-copy English review-request templates, follow-up reminders and rating stats — honest reviews only, no fake ones." data-zh="好评收集助手：4 套英文邀评话术一键复制、待邀评提醒、评价统计，只邀真实评价。">4 ready-to-copy English review-request templates, follow-up reminders and rating stats — honest reviews only, no fake ones.</p><a href="https://contra.com/products/R1kwzCbj-review-collector-get-more-honest-reviews-offline" data-en="Buy on Contra →" data-zh="在 Contra 购买 →">Buy on Contra →</a></div>
+<div class="card shop"><div class="icon">🧮</div><h3>Daily Cash Reconciliation <span class="tag">$19</span></h3><p data-en="Close the day right: cash, GCash, bank, platform and COD checked against sales, differences flagged in red." data-zh="日结对账：现金、GCash、银行、平台、COD 五渠道与销售核对，差异标红找原因。">Close the day right: cash, GCash, bank, platform and COD checked against sales, differences flagged in red.</p><a href="https://contra.com/products/akDoiKez-daily-cash-reconciliation-close-your-day-right-offline" data-en="Buy on Contra →" data-zh="在 Contra 购买 →">Buy on Contra →</a></div>
+</div>
+
+<h2>Try the live demos</h2>
+<p class="lead">These are real working samples. Click one and use it right in your browser — no sign-up, nothing to install. Your custom app will be built the same way, around your exact workflow.</p>
+
+<div class="grid">
+  <div class="card">
+    <div class="icon">📦</div>
+    <h3>StockRoom — Inventory &amp; Sales Tracker</h3>
+    <p>For small shops and online sellers who need to know what they have, what sold, and what is running low.</p>
+    <ul>
+      <li>Stock in / stock out records</li>
+      <li>Low-stock alerts</li>
+      <li>Profit margin at a glance</li>
+      <li>Export &amp; import backup</li>
+    </ul>
+    <a href="demo_01_inventory.html">Open live demo</a>
+  </div>
+
+  <div class="card">
+    <div class="icon">🔥</div>
+    <h3>Streakly — Habit &amp; Study Tracker</h3>
+    <p>For learners and anyone building a daily routine — check in each day and watch your streak grow.</p>
+    <ul>
+      <li>Daily check-ins</li>
+      <li>Current &amp; best streaks</li>
+      <li>Weekly progress view</li>
+      <li>Works on phone &amp; computer</li>
+    </ul>
+    <a href="demo_02_habit.html">Open live demo</a>
+  </div>
+
+  <div class="card">
+    <div class="icon">🧾</div>
+    <h3>QuoteFast — Instant Price Quote Calculator</h3>
+    <p>For freelancers and tradespeople who quote jobs on the spot and want a clean, printable quote.</p>
+    <ul>
+      <li>Items, quantities &amp; unit prices</li>
+      <li>Discount &amp; tax handling</li>
+      <li>Instant totals</li>
+      <li>Print / save as PDF</li>
+    </ul>
+    <a href="demo_03_quote.html">Open live demo</a>
+  </div>
+</div>
+
+
+<h2>Buy ready-made tools — instant download</h2>
+<p class="lead">No waiting for a custom build. Pay once on Contra, download the file, double-click and use it. No server, no monthly fees.</p>
+<div class="grid">
+  <div class="card shop"><div class="icon">📦</div><h3>StockRoom <span class="tag">$19</span></h3><p>Inventory tracker for small shops. One file, works offline, yours forever.</p><a href="https://contra.com/products/fdETsNwE-stock-room-offline-inventory-tracker">Buy on Contra →</a></div>
+  <div class="card shop"><div class="icon">🔥</div><h3>Streakly <span class="tag">$19</span></h3><p>Habit tracker with daily streaks. One file, works offline, yours forever.</p><a href="https://contra.com/products/VQvOFpNK-streakly-offline-habit-tracker">Buy on Contra →</a></div>
+  <div class="card shop"><div class="icon">🧾</div><h3>QuoteFast <span class="tag">$19</span></h3><p>Instant price quote calculator. One file, works offline, yours forever.</p><a href="https://contra.com/products/Z7AAeP4S-quote-fast-offline-quote-calculator">Buy on Contra →</a></div>
+  <div class="card shop"><div class="icon">🧾</div><h3>InvoiceGen <span class="tag">$19</span></h3><p>Invoice generator, print to PDF. One file, works offline, yours forever.</p><a href="https://contra.com/products/kMBa9vGI-invoice-gen-offline-invoice-generator">Buy on Contra →</a></div>
+  <div class="card shop"><div class="icon">🗓️</div><h3>ShiftBoard <span class="tag">$19</span></h3><p>Staff schedule & hours tracker. One file, works offline, yours forever.</p><a href="https://contra.com/products/UBHpiz29-shift-board-offline-staff-schedule">Buy on Contra →</a></div>
+  <div class="card shop"><div class="icon">💰</div><h3>ExpenseLog <span class="tag">$19</span></h3><p>Expense tracker with monthly totals. One file, works offline, yours forever.</p><a href="https://contra.com/products/40GIPmfn-expense-log-offline-expense-tracker">Buy on Contra →</a></div>
+  <div class="card shop"><div class="icon">📅</div><h3>BookEasy <span class="tag">$19</span></h3><p>Appointment book with conflict alerts. One file, works offline, yours forever.</p><a href="https://contra.com/products/48WhgKKQ-book-easy-offline-appointment-book">Buy on Contra →</a></div>
+  <div class="card shop"><div class="icon">📱</div><h3>MenuQR <span class="tag">$19</span></h3><p>QR code menu maker for cafes. One file, works offline, yours forever.</p><a href="https://contra.com/products/Aq2pTNCP-menu-qr-qr-menu-maker">Buy on Contra →</a></div>
+  <div class="card shop"><div class="icon">👥</div><h3>ClientList <span class="tag">$19</span></h3><p>Simple offline client CRM. One file, works offline, yours forever.</p><a href="https://contra.com/products/ZSGofCYQ-client-list-offline-client-crm">Buy on Contra →</a></div>
+  <div class="card shop"><div class="icon">🧮</div><h3>PayCalc <span class="tag">$19</span></h3><p>Pay & overtime calculator. One file, works offline, yours forever.</p><a href="https://contra.com/products/2HgY9rA2-pay-calc-offline-pay-calculator">Buy on Contra →</a></div>
+  <div class="card shop"><div class="icon">✅</div><h3>TaskFlow <span class="tag">$19</span></h3><p>To-do list that works offline. One file, works offline, yours forever.</p><a href="https://contra.com/products/KEujQ9ow-task-flow-offline-to-do-list">Buy on Contra →</a></div>
+  <div class="card shop"><div class="icon">📄</div><h3>ResumeBuilder <span class="tag">$29</span></h3><p>Resume maker, print-ready. One file, works offline, yours forever.</p><a href="https://contra.com/products/3iUu5qMr-resume-builder-offline-resume-maker">Buy on Contra →</a></div>
+  <div class="card shop"><div class="icon">📊</div><h3>BudgetPlanner <span class="tag">$29</span></h3><p>Monthly budget planner. One file, works offline, yours forever.</p><a href="https://contra.com/products/UwiWICsD-budget-planner-offline-budget-planner">Buy on Contra →</a></div>
+  <div class="card shop"><div class="icon">🗂️</div><h3>ContentCalendar <span class="tag">$29</span></h3><p>30-day content calendar. One file, works offline, yours forever.</p><a href="https://contra.com/products/Is02z6wv-content-calendar-30-day-content-calendar">Buy on Contra →</a></div>
+</div>
+
+<h2>Offline mini games — $9 each</h2>
+<p class="lead">Small games that run in any browser, no internet needed. High scores saved on your device.</p>
+<div class="grid">
+  <div class="card shop"><div class="icon">🔐</div><h3>EscapeRoom <span class="tag">$9</span></h3><p>Offline escape room game. One file, works offline, yours forever.</p><a href="https://contra.com/products/ysZkT144-escape-room-offline-escape-room-game">Buy on Contra →</a></div>
+  <div class="card shop"><div class="icon">🃏</div><h3>JokerCards <span class="tag">$9</span></h3><p>Offline card game. One file, works offline, yours forever.</p><a href="https://contra.com/products/Seye0DXs-joker-cards-offline-card-game">Buy on Contra →</a></div>
+  <div class="card shop"><div class="icon">🌾</div><h3>TinyFarm <span class="tag">$9</span></h3><p>Offline farming game. One file, works offline, yours forever.</p><a href="https://contra.com/products/ZIpGXlJb-tiny-farm-offline-farming-game">Buy on Contra →</a></div>
+  <div class="card shop"><div class="icon">🫧</div><h3>BlobEat <span class="tag">$9</span></h3><p>Offline blob game. One file, works offline, yours forever.</p><a href="https://contra.com/products/tSxsxvtY-blob-eat-offline-blob-game">Buy on Contra →</a></div>
+  <div class="card shop"><div class="icon">🏆</div><h3>DreamTeam <span class="tag">$9</span></h3><p>Offline team game. One file, works offline, yours forever.</p><a href="https://contra.com/products/mxcJzB7G-dream-team-offline-team-game">Buy on Contra →</a></div>
+  <div class="card shop"><div class="icon">🍉</div><h3>MergeFruit <span class="tag">$9</span></h3><p>Offline merge game. One file, works offline, yours forever.</p><a href="https://contra.com/products/IPqeP14n-merge-fruit-offline-merge-game">Buy on Contra →</a></div>
+  <div class="card shop"><div class="icon">🗼</div><h3>TinyDefense <span class="tag">$9</span></h3><p>Offline tower defense game. One file, works offline, yours forever.</p><a href="https://contra.com/products/YSWdopLm-tiny-defense-offline-tower-defense-game">Buy on Contra →</a></div>
+  <div class="card shop"><div class="icon">🎵</div><h3>BeatTap <span class="tag">$9</span></h3><p>Offline rhythm game. One file, works offline, yours forever.</p><a href="https://contra.com/products/Zld8B06Z-beat-tap-offline-rhythm-game">Buy on Contra →</a></div>
+</div>
+
+<h2>Why one offline file?</h2>
+<div class="feats">
+  <div class="feat"><h3>📄 One single file</h3><p>Your whole app is one HTML file. Double-click to open it in any browser — nothing to install.</p></div>
+  <div class="feat"><h3>📴 Works offline</h3><p>No internet needed after delivery. Use it in the shop, on site, or on the road.</p></div>
+  <div class="feat"><h3>🔒 Your data stays yours</h3><p>Everything is stored on your own device, with export/import backup built in. No accounts, no tracking.</p></div>
+  <div class="feat"><h3>💸 No monthly fees</h3><p>No server, no hosting, no subscriptions. Pay once for the build, use it forever.</p></div>
+  <div class="feat"><h3>📱 Phone &amp; computer</h3><p>Responsive design that adapts to any screen size, from phone to desktop.</p></div>
+  <div class="feat"><h3>🛠️ Built around you</h3><p>Your fields, your labels, your brand colors — not a generic template you have to adapt to.</p></div>
+</div>
+
+<h2>How it works</h2>
+<div class="steps">
+  <div class="step"><b>1</b><p><strong>Message me on Fiverr</strong> with what your tool should do — the fields you need, who will use it, and any example you like.</p></div>
+  <div class="step"><b>2</b><p><strong>I confirm price &amp; delivery time</strong> before you order, so there are no surprises.</p></div>
+  <div class="step"><b>3</b><p><strong>Place your order on Fiverr</strong> — payment is held safely by Fiverr until you approve the delivery.</p></div>
+  <div class="step"><b>4</b><p><strong>Receive your app</strong> as a single file, test it, and request revisions until it fits your workflow.</p></div>
+</div>
+
+<div class="price">
+  <p class="amount">Packages from <strong>$25</strong> · Standard <strong>$60</strong> · Premium <strong>$120</strong></p>
+  <p style="color:#94a3b8;margin-top:8px">Honest scope: these are offline single-file tools — no cloud sync, no user accounts, no online payments. If you need those, I'll tell you upfront.</p>
+  <a class="cta" href="http://www.fiverr.com/s/wbDYEZD">Order on Fiverr →</a>
+</div>
+
+<footer>
+  <nav class="socialrow" aria-label="Social links">
+  <a class="fb" href="https://www.facebook.com/profile.php?id=61597452793216" target="_blank" rel="noopener"><span class="dot"></span>Facebook</a>
+  <a class="tt" href="https://www.tiktok.com/@ykun_008" target="_blank" rel="noopener"><span class="dot"></span>TikTok @ykun_008</a>
+  <a class="yt" href="https://youtube.com/shorts/Yi5ujrAZR5E" target="_blank" rel="noopener"><span class="dot"></span>YouTube demo</a>
+  </nav>
+  <p>Custom offline mini apps & ready-made tools by Yang · Shop on <a href="https://contra.com/kun_yang_ncr8lvpm/products">Contra</a> or order custom through <a href="http://www.fiverr.com/s/wbDYEZD">Fiverr</a></p>
+</footer>
+
+</div>
+<section style="max-width:900px;margin:40px auto;padding:24px;color:#e2e8f0">
+<h2>New: Website Tools & 2027 Starter Bundle</h2>
+<ul>
+<li><a href="https://contra.com/products/LaCYQuHW-quote-site">QuoteSite — offline quote website builder $19</a></li>
+<li><a href="https://contra.com/products/BfBTMEeb-menu-site">MenuSite — offline digital menu $19</a></li>
+<li><a href="https://contra.com/products/n5weeEWv-book-site">BookSite — offline booking page $19</a></li>
+<li><a href="https://contra.com/products/CHdjTWqN-2027-new-year-starter-bundle">2027 New Year Starter Bundle $39</a></li>
+</ul>
+<h2>FAQ</h2>
+<p><b>Do these tools need internet?</b> No. Each is a single HTML file that works offline in your browser.</p>
+<p><b>Is there a subscription?</b> No. One-time payment, you own the file forever.</p>
+<p><b>Where is my data?</b> On your own device, with export/backup built in.</p>
+</section>
+<script>
+let lang=localStorage.getItem('showcase_lang')||'en';
+function applyLang(){document.querySelectorAll('[data-en]').forEach(e=>{e.textContent=e.dataset[lang]});document.documentElement.lang=lang==='zh'?'zh-CN':'en';document.getElementById('langBtn').textContent=lang==='zh'?'EN / 中文':'中文 / EN';}
+function toggleLang(){lang=lang==='en'?'zh':'en';localStorage.setItem('showcase_lang',lang);applyLang();}
+applyLang();
+</script>
+</body>
+</html>
