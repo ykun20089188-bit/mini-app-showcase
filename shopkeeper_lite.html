@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopkeeper Lite · 一键开店管家</title>
+<style>
+:root{
+  --navy:#16264c; --navy2:#22386b; --ink:#25304a; --muted:#525d75;
+  --cream:#fff8e8; --paper:#fffdf6; --yellow:#ffd93d; --yellow-soft:#fff0b3;
+  --purple:#6d4bd8; --purple-soft:#efe9ff; --green:#0f7a3d; --green-soft:#e4f6ea;
+  --red:#b42318; --red-soft:#fdecea; --line:#e8dfc8; --radius:20px;
+  --shadow:0 10px 28px rgba(22,38,76,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:16px; line-height:1.55;
+  background:
+    linear-gradient(rgba(22,38,76,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(22,38,76,.055) 1px,transparent 1px),
+    var(--cream);
+  background-size:26px 26px;
+}
+h1,h2,h3{color:var(--navy);font-family:"Arial Rounded MT Bold","Helvetica Rounded",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-weight:900;line-height:1.18;margin:0}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--purple);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 16px 56px}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;background:var(--paper);border:2px solid var(--navy);border-radius:26px;
+  box-shadow:var(--shadow);padding:30px 24px 24px;margin-top:14px;overflow:visible;
+  animation:rise .5s ease both;
+}
+.tape::before{
+  content:"";position:absolute;top:-14px;left:50%;transform:translateX(-50%) rotate(-2deg);
+  width:150px;height:28px;background:rgba(255,217,61,.75);border-left:2px dashed rgba(22,38,76,.25);
+  border-right:2px dashed rgba(22,38,76,.25);border-radius:3px;z-index:2;
+}
+.hero-top{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;justify-content:space-between}
+.eyebrow{display:inline-block;background:var(--navy);color:#fff;font-weight:800;font-size:.82rem;
+  padding:4px 12px;border-radius:999px;letter-spacing:.04em}
+h1{font-size:clamp(1.9rem,5.4vw,3rem);margin:12px 0 8px}
+h1 .hl{background:linear-gradient(transparent 58%,var(--yellow) 58%);padding:0 4px;border-radius:4px}
+.subtitle{color:var(--muted);max-width:640px;margin:0;font-size:1.02rem}
+.sticker{
+  flex:none;transform:rotate(5deg);background:var(--yellow);border:2px dashed var(--navy);
+  border-radius:16px;padding:10px 14px;text-align:center;font-weight:900;color:var(--navy);
+  box-shadow:0 6px 16px rgba(22,38,76,.16);animation:wiggle 5s ease-in-out infinite;
+}
+.sticker small{display:block;font-weight:700;font-size:.78rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.btn{
+  min-height:50px;padding:11px 20px;border-radius:999px;border:2px solid var(--navy);
+  font-weight:800;background:#fff;color:var(--navy);transition:transform .15s ease,box-shadow .15s ease;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(22,38,76,.16)}
+.btn:active{transform:translateY(0)}
+.btn-primary{background:var(--purple);border-color:var(--purple);color:#fff}
+.btn-green{background:var(--green);border-color:var(--green);color:#fff}
+.btn-yellow{background:var(--yellow);color:var(--navy)}
+.btn-ghost{background:transparent}
+.btn-danger{background:#fff;border-color:var(--red);color:var(--red)}
+.btn-small{min-height:44px;padding:8px 14px;font-size:.92rem}
+.lang-toggle{display:inline-flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden;background:#fff}
+.lang-toggle button{min-height:50px;padding:10px 20px;border:0;background:transparent;font-weight:900;color:var(--navy)}
+.lang-toggle button.active{background:var(--navy);color:var(--yellow)}
+.offline-note{margin-top:14px;color:var(--muted);font-size:.92rem}
+
+/* ---------- Tabs ---------- */
+.tabs{
+  position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:14px 2px 10px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  background:rgba(255,248,232,.94);backdrop-filter:blur(4px);border-radius:0 0 16px 16px;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:none;min-height:50px;padding:10px 18px;border-radius:999px;border:2px solid var(--navy);
+  background:#fff;color:var(--navy);font-weight:800;transition:transform .15s ease,background .15s ease;
+}
+.tab:hover{transform:translateY(-2px)}
+.tab.active{background:var(--navy);color:#fff}
+.tab.active .dot{background:var(--yellow)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--purple);margin-right:7px;vertical-align:2px}
+.dot.g{background:var(--green)} .dot.y{background:#e6a817}
+
+/* ---------- Panels & cards ---------- */
+.panel{display:none;animation:rise .4s ease both}
+.panel.active{display:block}
+.panel-card{
+  position:relative;background:var(--paper);border:2px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:24px;margin-top:8px;
+}
+.panel-card h2{font-size:1.55rem;margin-bottom:6px}
+.panel-card h2 .hl{background:linear-gradient(transparent 60%,var(--yellow) 60%);padding:0 3px}
+.lead{color:var(--muted);margin:0 0 18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.task-card{border-radius:18px;padding:20px;border:2px solid transparent;position:relative;transition:transform .18s ease}
+.task-card:hover{transform:translateY(-3px) rotate(-.3deg)}
+.task-purple{background:var(--purple-soft);border-color:#d5c8ff}
+.task-yellow{background:var(--yellow-soft);border-color:#f2d878}
+.task-green{background:var(--green-soft);border-color:#b7e3c6}
+.task-card .tag{display:inline-block;font-size:.8rem;font-weight:900;letter-spacing:.05em;
+  background:#fff;border:1.5px solid var(--navy);color:var(--navy);border-radius:999px;padding:2px 11px;margin-bottom:10px}
+.task-card h3{font-size:1.18rem;margin-bottom:8px}
+.task-card ul{margin:0;padding-left:20px}
+.task-card li{margin:5px 0}
+.big-num{font-size:2rem;font-weight:900;color:var(--navy);line-height:1.1}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 4px}
+.stat{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+.stat .big-num{font-size:1.7rem}
+.stat p{margin:4px 0 0;color:var(--muted);font-size:.9rem;font-weight:700}
+.empty{
+  border:2px dashed #cbbf9d;border-radius:16px;padding:22px;text-align:center;color:var(--muted);
+  background:rgba(255,248,232,.7);margin-top:14px;
+}
+.empty .face{font-size:1.8rem;display:block;margin-bottom:6px}
+
+/* ---------- Forms & lists ---------- */
+.form-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:end;margin-bottom:8px}
+.form-grid>.btn{grid-column:1/-1;min-height:54px;font-size:1.05rem}
+.form-grid.cols3{grid-template-columns:repeat(3,1fr)}
+.field label{display:block;font-weight:800;color:var(--navy);margin-bottom:6px;font-size:.94rem}
+.field input,.field select,.field textarea{
+  width:100%;min-height:50px;padding:11px 14px;border:2px solid #cfd6e6;border-radius:14px;
+  background:#fff;color:var(--ink);font-size:16px;
+}
+.field textarea{min-height:110px;resize:vertical;line-height:1.6}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--purple);outline:none;box-shadow:0 0 0 3px var(--purple-soft)}
+.list{display:grid;gap:12px;margin-top:16px}
+.item{
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+  background:#fff;border:2px solid var(--line);border-radius:16px;padding:15px 17px;
+  transition:transform .15s ease,border-color .15s ease;
+}
+.item:hover{transform:translateY(-2px);border-color:#d8cfae}
+.item .who{font-weight:900;color:var(--navy);font-size:1.05rem}
+.item .meta{color:var(--muted);font-size:.93rem}
+.item .amount{font-weight:900;color:var(--navy);font-size:1.12rem;white-space:nowrap}
+.item-actions{display:flex;flex-wrap:wrap;gap:8px}
+.badge{display:inline-block;padding:3px 12px;border-radius:999px;font-size:.83rem;font-weight:900;border:1.5px solid var(--navy);background:var(--yellow-soft);color:var(--navy)}
+.badge.shipped{background:var(--purple-soft)}
+.badge.delivered,.badge.paid,.badge.ok{background:var(--green-soft);color:var(--green);border-color:var(--green)}
+.badge.refused,.badge.overdue,.badge.low{background:var(--red-soft);color:var(--red);border-color:var(--red)}
+.item.is-overdue{border-color:#f0b3ad;background:#fff7f6}
+.item.is-paid{opacity:.62}
+.item.is-paid .who{text-decoration:line-through}
+.total-bar{
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;
+  background:var(--navy);color:#fff;border-radius:16px;padding:16px 20px;margin-top:18px;font-weight:800;
+}
+.total-bar .big-num{color:var(--yellow);font-size:1.6rem}
+.qty-ctrl{display:inline-flex;align-items:center;gap:8px}
+.qty-ctrl button{width:44px;height:44px;border-radius:50%;border:2px solid var(--navy);background:#fff;font-weight:900;font-size:1.15rem;color:var(--navy)}
+.qty-ctrl .q{font-weight:900;font-size:1.15rem;min-width:34px;text-align:center;color:var(--navy)}
+
+/* ---------- Profit & templates ---------- */
+.result-box{background:var(--green-soft);border:2px solid #b7e3c6;border-radius:18px;padding:20px;text-align:center}
+.result-box .big-num{font-size:2.3rem;color:var(--green)}
+.result-box.negative{background:var(--red-soft);border-color:#f0b3ad}
+.result-box.negative .big-num{color:var(--red)}
+.template-chips{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:16px}
+.chip{min-height:48px;padding:10px 17px;border-radius:999px;border:2px solid var(--purple);background:#fff;color:var(--purple);font-weight:800;transition:transform .15s ease}
+.chip:hover{transform:translateY(-2px)}
+.chip.active{background:var(--purple);color:#fff}
+.preview{
+  background:#e9f7ee;border:2px solid #b7e3c6;border-radius:18px 18px 18px 4px;padding:18px 20px;
+  white-space:pre-wrap;word-break:break-word;margin-top:14px;
+}
+.share-card{
+  margin-top:22px;background:var(--purple-soft);border:2px dashed var(--purple);border-radius:var(--radius);
+  padding:22px;position:relative;
+}
+.share-card h3{font-size:1.25rem;margin-bottom:6px}
+.share-card p{color:var(--ink);margin:6px 0}
+.honest{font-size:.92rem;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:.9rem;margin-top:30px}
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);z-index:50;
+  background:var(--navy);color:#fff;font-weight:800;padding:14px 24px;border-radius:999px;
+  box-shadow:0 14px 34px rgba(22,38,76,.35);transition:transform .3s ease;max-width:92vw;text-align:center;
+}
+.toast.show{transform:translate(-50%,0)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes wiggle{0%,100%{transform:rotate(5deg)}50%{transform:rotate(2.5deg) translateY(-3px)}}
+@media (max-width:820px){
+  .grid3,.grid2{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .form-grid,.form-grid.cols3{grid-template-columns:1fr 1fr}
+  .form-grid .btn{grid-column:1/-1}
+  .hero{padding:26px 18px 20px}
+  .panel-card{padding:20px 16px}
+  .sticker{display:none}
+}
+@media (max-width:480px){
+  .form-grid,.form-grid.cols3{grid-template-columns:1fr}
+  .item{flex-direction:column;align-items:flex-start}
+  .item-actions{width:100%}
+  .item-actions .btn{flex:1}
+  .lang-toggle{width:100%}
+  .lang-toggle button{flex:1}
+  .hero-actions .btn{flex:1}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero tape">
+    <div class="hero-top">
+      <div>
+        <span class="eyebrow" data-i18n="eyebrow">FOR SMALL SELLERS · OFFLINE</span>
+        <h1><span class="hl">Shopkeeper Lite</span><br><span data-i18n="title2">一键开店管家</span></h1>
+        <p class="subtitle" data-i18n="subtitle">Orders, utang, stock and profit — one simple page for your shop. No account, no monthly fee, works offline.</p>
+      </div>
+      <div class="sticker"><span data-i18n="stickerTop">FREE LITE</span><small data-i18n="stickerSub">no monthly fee</small></div>
+    </div>
+    <div class="hero-actions">
+      <div class="lang-toggle" role="group" aria-label="Language / 语言">
+        <button type="button" id="langEn" class="active">EN English</button>
+        <button type="button" id="langZh">中文</button>
+      </div>
+      <button type="button" class="btn btn-yellow" id="demoBtn" data-i18n="demoBtn">✨ Try demo data</button>
+      <button type="button" class="btn btn-ghost" id="clearBtn" data-i18n="clearBtn">Clear my data</button>
+    </div>
+    <p class="offline-note" data-i18n="offlineNote">🔒 Your data stays in this browser on your phone/computer. Nothing is uploaded.</p>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button type="button" class="tab active" data-tab="today" aria-selected="true"><span class="dot y"></span><span data-i18n="tabToday">Today's 3 Things</span></button>
+    <button type="button" class="tab" data-tab="orders"><span class="dot"></span><span data-i18n="tabOrders">Orders / COD</span></button>
+    <button type="button" class="tab" data-tab="utang"><span class="dot"></span><span data-i18n="tabUtang">Utang (Credit)</span></button>
+    <button type="button" class="tab" data-tab="stock"><span class="dot g"></span><span data-i18n="tabStock">Stock Alerts</span></button>
+    <button type="button" class="tab" data-tab="profit"><span class="dot g"></span><span data-i18n="tabProfit">Profit Calc</span></button>
+    <button type="button" class="tab" data-tab="wa"><span class="dot g"></span><span data-i18n="tabWa">WhatsApp Replies</span></button>
+  </nav>
+
+  <!-- 1. TODAY -->
+  <section class="panel active" id="panel-today">
+    <div class="panel-card tape">
+      <h2><span class="hl" data-i18n="todayTitle">Today's 3 Things</span></h2>
+      <p class="lead" data-i18n="todayLead">Open this every morning. We pick the 3 jobs that matter most from your own records.</p>
+      <div class="grid3">
+        <div class="task-card task-purple">
+          <span class="tag" data-i18n="task1Tag">1 · COLLECT</span>
+          <h3 data-i18n="task1Title">Collect utang first</h3>
+          <div id="taskUtang"></div>
+        </div>
+        <div class="task-card task-yellow">
+          <span class="tag" data-i18n="task2Tag">2 · CONFIRM</span>
+          <h3 data-i18n="task2Title">Confirm COD orders</h3>
+          <div id="taskCod"></div>
+        </div>
+        <div class="task-card task-green">
+          <span class="tag" data-i18n="task3Tag">3 · RESTOCK</span>
+          <h3 data-i18n="task3Title">Restock low items</h3>
+          <div id="taskStock"></div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="big-num" id="statUtang">₱0</div><p data-i18n="statUtang">Utang to collect</p></div>
+        <div class="stat"><div class="big-num" id="statCod">0</div><p data-i18n="statCod">COD to confirm</p></div>
+        <div class="stat"><div class="big-num" id="statLow">0</div><p data-i18n="statLow">Low-stock items</p></div>
+        <div class="stat"><div class="big-num" id="statOrders">0</div><p data-i18n="statOrders">Total orders</p></div>
+      </div>
+      <div id="todayEmpty"></div>
+    </div>
+  </section>
+
+  <!-- 2. ORDERS -->
+  <section class="panel" id="panel-orders">
+    <div class="panel-card">
+      <h2><span class="hl" data-i18n="ordersTitle">Orders / COD</span></h2>
+      <p class="lead" data-i18n="ordersLead">Add each order. Tap the status button to move it: To confirm → Shipped → Delivered.</p>
+      <form class="form-grid" id="orderForm">
+        <div class="field"><label for="oCustomer" data-i18n="fCustomer">Customer name</label>
+          <input id="oCustomer" required maxlength="60" data-i18n-ph="phCustomer" placeholder="e.g. Maria Santos"></div>
+        <div class="field"><label for="oItem" data-i18n="fItem">Item</label>
+          <input id="oItem" required maxlength="80" data-i18n-ph="phItem" placeholder="e.g. Rice 5kg"></div>
+        <div class="field"><label for="oAmount" data-i18n="fAmount">Amount (₱)</label>
+          <input id="oAmount" type="number" inputmode="decimal" min="0" step="0.01" required placeholder="350"></div>
+        <div class="field"><label for="oStatus" data-i18n="fStatus">Status</label>
+          <select id="oStatus">
+            <option value="pending" data-i18n="stPending">To confirm</option>
+            <option value="shipped" data-i18n="stShipped">Shipped</option>
+            <option value="delivered" data-i18n="stDelivered">Delivered</option>
+            <option value="refused" data-i18n="stRefused">Refused / RTS</option>
+          </select></div>
+        <button type="submit" class="btn btn-primary" data-i18n="addOrder">＋ Add order</button>
+      </form>
+      <div class="list" id="orderList"></div>
+    </div>
+  </section>
+
+  <!-- 3. UTANG -->
+  <section class="panel" id="panel-utang">
+    <div class="panel-card">
+      <h2><span class="hl" data-i18n="utangTitle">Utang (Credit Book)</span></h2>
+      <p class="lead" data-i18n="utangLead">Who owes you, how much, and when it is due. Overdue names turn red so you see them first.</p>
+      <form class="form-grid cols3" id="utangForm">
+        <div class="field"><label for="uCustomer" data-i18n="fCustomer">Customer name</label>
+          <input id="uCustomer" required maxlength="60" data-i18n-ph="phCustomer" placeholder="e.g. Maria Santos"></div>
+        <div class="field"><label for="uAmount" data-i18n="fAmount">Amount (₱)</label>
+          <input id="uAmount" type="number" inputmode="decimal" min="0" step="0.01" required placeholder="500"></div>
+        <div class="field"><label for="uDue" data-i18n="fDue">Due date</label>
+          <input id="uDue" type="date" required></div>
+        <button type="submit" class="btn btn-primary" data-i18n="addUtang">＋ Add utang</button>
+      </form>
+      <div class="list" id="utangList"></div>
+      <div class="total-bar"><span data-i18n="utangTotal">Total still to collect</span><span class="big-num" id="utangTotal">₱0</span></div>
+    </div>
+  </section>
+
+  <!-- 4. STOCK -->
+  <section class="panel" id="panel-stock">
+    <div class="panel-card">
+      <h2><span class="hl" data-i18n="stockTitle">Stock Alerts</span></h2>
+      <p class="lead" data-i18n="stockLead">Set a low-stock level for each item. When quantity drops to that level, we flag it for restocking.</p>
+      <form class="form-grid cols3" id="stockForm">
+        <div class="field"><label for="sItem" data-i18n="fItem">Item</label>
+          <input id="sItem" required maxlength="80" data-i18n-ph="phStockItem" placeholder="e.g. Shampoo sachet"></div>
+        <div class="field"><label for="sQty" data-i18n="fQty">Quantity now</label>
+          <input id="sQty" type="number" inputmode="decimal" min="0" step="1" required placeholder="24"></div>
+        <div class="field"><label for="sAlert" data-i18n="fAlert">Alert when at or below</label>
+          <input id="sAlert" type="number" inputmode="decimal" min="0" step="1" required placeholder="10"></div>
+        <button type="submit" class="btn btn-green" data-i18n="addStock">＋ Add item</button>
+      </form>
+      <div class="list" id="stockList"></div>
+    </div>
+  </section>
+
+  <!-- 5. PROFIT -->
+  <section class="panel" id="panel-profit">
+    <div class="panel-card">
+      <h2><span class="hl" data-i18n="profitTitle">Profit Quick Calc</span></h2>
+      <p class="lead" data-i18n="profitLead">Know your real profit per item after platform fee and shipping subsidy — before you set the price.</p>
+      <div class="grid2">
+        <div>
+          <div class="field" style="margin-bottom:12px"><label for="pCost" data-i18n="fCost">Cost per item (₱)</label>
+            <input id="pCost" type="number" inputmode="decimal" min="0" step="0.01" value="180"></div>
+          <div class="field" style="margin-bottom:12px"><label for="pPrice" data-i18n="fPrice">Selling price (₱)</label>
+            <input id="pPrice" type="number" inputmode="decimal" min="0" step="0.01" value="299"></div>
+          <div class="field" style="margin-bottom:12px"><label for="pFee" data-i18n="fFee">Platform fee (%)</label>
+            <input id="pFee" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="8"></div>
+          <div class="field"><label for="pShip" data-i18n="fShip">Your shipping subsidy (₱)</label>
+            <input id="pShip" type="number" inputmode="decimal" min="0" step="0.01" value="30"></div>
+        </div>
+        <div>
+          <div class="result-box" id="profitBox">
+            <p style="margin:0;font-weight:800" data-i18n="profitNet">Net profit per item</p>
+            <div class="big-num" id="profitNet">₱0</div>
+            <p style="margin:6px 0 0"><span data-i18n="profitMargin">Margin</span>: <strong id="profitMargin">0%</strong></p>
+            <p class="honest" id="profitHint"></p>
+          </div>
+          <p class="honest" data-i18n="profitNote">Fee is charged on the selling price. Always check your platform's current fee in Seller Centre.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. WHATSAPP -->
+  <section class="panel" id="panel-wa">
+    <div class="panel-card">
+      <h2><span class="hl" data-i18n="waTitle">WhatsApp Replies</span></h2>
+      <p class="lead" data-i18n="waLead">Pick a situation, fill the name and amount, then copy and paste into WhatsApp. Polite words, ready in seconds.</p>
+      <div class="template-chips" id="templateChips"></div>
+      <div class="form-grid cols3">
+        <div class="field"><label for="wName" data-i18n="fCustomer">Customer name</label>
+          <input id="wName" maxlength="60" data-i18n-ph="phCustomer" placeholder="e.g. Maria Santos"></div>
+        <div class="field"><label for="wAmount" data-i18n="fAmount">Amount (₱)</label>
+          <input id="wAmount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="350"></div>
+        <div class="field"><label for="wShop" data-i18n="fShop">Your shop name</label>
+          <input id="wShop" maxlength="60" data-i18n-ph="phShop" placeholder="e.g. Maria's Store"></div>
+      </div>
+      <div class="preview" id="waPreview"></div>
+      <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px">
+        <button type="button" class="btn btn-green" id="copyWaBtn" data-i18n="copyBtn">📋 Copy message</button>
+      </div>
+
+      <div class="share-card">
+        <h3 data-i18n="shareTitle">💛 Share with a fellow seller</h3>
+        <p data-i18n="shareText">Know a sari-sari or online seller who still uses a notebook? Send them this free tool.</p>
+        <button type="button" class="btn btn-primary" id="copyShareBtn" data-i18n="shareBtn">📋 Copy share text</button>
+        <p class="honest" data-i18n="shareHonest">Honest note: this offline file cannot track referrals or commissions automatically, and there is no auto membership reward. If a reward is offered, it is checked manually from an order screenshot.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer data-i18n="footer">Shopkeeper Lite · Works offline · Your records never leave this device</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+/*PURE_START*/
+function profitCalc(cost, price, feePct, ship){
+  cost = Number(cost)||0; price = Number(price)||0;
+  feePct = Number(feePct)||0; ship = Number(ship)||0;
+  var fee = price * feePct / 100;
+  var net = price - cost - fee - ship;
+  var margin = price > 0 ? (net / price * 100) : 0;
+  return { fee: fee, net: net, margin: margin };
+}
+function isOverdue(due, paid, today){
+  return !paid && !!due && due < today;
+}
+function isLowStock(qty, alertAt){
+  return (Number(qty)||0) <= (Number(alertAt)||0);
+}
+function outstandingTotal(utangs){
+  return utangs.reduce(function(sum,u){ return u.paid ? sum : sum + (Number(u.amount)||0); }, 0);
+}
+function utangPriority(utangs, today){
+  return utangs.filter(function(u){ return !u.paid; }).slice().sort(function(a,b){
+    var ao = isOverdue(a.due,false,today) ? 0 : 1;
+    var bo = isOverdue(b.due,false,today) ? 0 : 1;
+    if (ao !== bo) return ao - bo;
+    if (a.due !== b.due) return a.due < b.due ? -1 : 1;
+    return (Number(b.amount)||0) - (Number(a.amount)||0);
+  });
+}
+/*PURE_END*/
+
+var I18N = {
+en:{
+  eyebrow:"FOR SMALL SELLERS · OFFLINE", title2:"一键开店管家",
+  subtitle:"Orders, utang, stock and profit — one simple page for your shop. No account, no monthly fee, works offline.",
+  stickerTop:"FREE LITE", stickerSub:"no monthly fee",
+  demoBtn:"✨ Try demo data", clearBtn:"Clear my data",
+  offlineNote:"🔒 Your data stays in this browser on your phone/computer. Nothing is uploaded.",
+  tabToday:"Today's 3 Things", tabOrders:"Orders / COD", tabUtang:"Utang (Credit)",
+  tabStock:"Stock Alerts", tabProfit:"Profit Calc", tabWa:"WhatsApp Replies",
+  todayTitle:"Today's 3 Things",
+  todayLead:"Open this every morning. We pick the 3 jobs that matter most from your own records.",
+  task1Tag:"1 · COLLECT", task1Title:"Collect utang first",
+  task2Tag:"2 · CONFIRM", task2Title:"Confirm COD orders",
+  task3Tag:"3 · RESTOCK", task3Title:"Restock low items",
+  statUtang:"Utang to collect", statCod:"COD to confirm", statLow:"Low-stock items", statOrders:"Total orders",
+  ordersTitle:"Orders / COD",
+  ordersLead:"Add each order. Tap the status button to move it: To confirm → Shipped → Delivered.",
+  fCustomer:"Customer name", fItem:"Item", fAmount:"Amount (₱)", fStatus:"Status",
+  phCustomer:"e.g. Maria Santos", phItem:"e.g. Rice 5kg", phStockItem:"e.g. Shampoo sachet", phShop:"e.g. Maria's Store",
+  stPending:"To confirm", stShipped:"Shipped", stDelivered:"Delivered", stRefused:"Refused / RTS",
+  addOrder:"＋ Add order",
+  utangTitle:"Utang (Credit Book)",
+  utangLead:"Who owes you, how much, and when it is due. Overdue names turn red so you see them first.",
+  fDue:"Due date", addUtang:"＋ Add utang", utangTotal:"Total still to collect",
+  stockTitle:"Stock Alerts",
+  stockLead:"Set a low-stock level for each item. When quantity drops to that level, we flag it for restocking.",
+  fQty:"Quantity now", fAlert:"Alert when at or below", addStock:"＋ Add item",
+  profitTitle:"Profit Quick Calc",
+  profitLead:"Know your real profit per item after platform fee and shipping subsidy — before you set the price.",
+  fCost:"Cost per item (₱)", fPrice:"Selling price (₱)", fFee:"Platform fee (%)",
+  fShip:"Your shipping subsidy (₱)", profitNet:"Net profit per item", profitMargin:"Margin",
+  profitNote:"Fee is charged on the selling price. Always check your platform's current fee in Seller Centre.",
+  waTitle:"WhatsApp Replies",
+  waLead:"Pick a situation, fill the name and amount, then copy and paste into WhatsApp. Polite words, ready in seconds.",
+  fShop:"Your shop name", copyBtn:"📋 Copy message",
+  shareTitle:"💛 Share with a fellow seller",
+  shareText:"Know a sari-sari or online seller who still uses a notebook? Send them this free tool.",
+  shareBtn:"📋 Copy share text",
+  shareHonest:"Honest note: this offline file cannot track referrals or commissions automatically, and there is no auto membership reward. If a reward is offered, it is checked manually from an order screenshot.",
+  footer:"Shopkeeper Lite · Works offline · Your records never leave this device",
+  emptyOrders:"No orders yet. Add your first order above, or tap “Try demo data”.",
+  emptyUtang:"No utang records yet. Add one above when a customer buys on credit.",
+  emptyStock:"No items yet. Add your best sellers so we can warn you before they run out.",
+  emptyToday:"Nothing here yet — tap “✨ Try demo data” at the top to see how Today's 3 Things works, then clear it and add your own records.",
+  taskNoneUtang:"🎉 No utang to chase. Nice and clean!",
+  taskNoneCod:"🎉 No COD orders waiting for confirmation.",
+  taskNoneStock:"🎉 Stock looks healthy. Nothing to restock.",
+  overdueBy:function(d){return "overdue "+d+(d===1?" day":" days");},
+  dueToday:"due today", dueOn:function(d){return "due "+d;},
+  paidBadge:"Paid ✓", markPaid:"Mark paid", markUnpaid:"Undo paid",
+  deleteBtn:"Delete", nextStatus:"Next status →",
+  lowBadge:"⚠ Low — restock", okBadge:"In stock",
+  leftText:function(q,a){return q+" left · alert at "+a;},
+  profitGood:"Healthy margin. Keep this price, or bundle to sell more.",
+  profitThin:"Thin margin. Try a small price increase or a bundle deal.",
+  profitLoss:"You are losing money on each item. Raise the price or lower the cost first.",
+  feeLine:function(f){return "Platform fee taken: "+f;},
+  copied:"Copied! Paste it into WhatsApp ✓",
+  copyFail:"Copy failed — long-press the text to copy it manually.",
+  demoLoaded:"Demo data loaded. Explore freely, then clear it anytime.",
+  cleared:"All data cleared.",
+  confirmClear:"Clear ALL your orders, utang and stock records on this device? This cannot be undone.",
+  confirmDemo:"Load demo data? It will replace the records currently on this device.",
+  tplCod:"COD confirmation", tplUtang:"Utang reminder", tplStock:"Out of stock apology", tplThanks:"Thank-you / repeat order",
+  shareCopy:"Hi! I use Shopkeeper Lite — a free offline page for small sellers: COD orders, utang book, stock alerts, profit calc and ready WhatsApp replies. No account, no monthly fee. Ask me and I'll send you the file!"
+},
+zh:{
+  eyebrow:"给小卖家 · 离线可用", title2:"一键开店管家",
+  subtitle:"订单、赊账、库存、利润，一个页面管好小店。免注册、免月费、断网也能用。",
+  stickerTop:"免费轻量版", stickerSub:"无月费",
+  demoBtn:"✨ 试试示例数据", clearBtn:"清空我的数据",
+  offlineNote:"🔒 数据只存在这台手机/电脑的浏览器里，不会上传到任何地方。",
+  tabToday:"今日三件事", tabOrders:"订单 / COD", tabUtang:"赊账 Utang",
+  tabStock:"库存提醒", tabProfit:"利润速算", tabWa:"WhatsApp 回复",
+  todayTitle:"今日三件事",
+  todayLead:"每天早上打开看一眼，系统从你的记录里挑出最重要的三件事。",
+  task1Tag:"1 · 催款", task1Title:"先收赊账",
+  task2Tag:"2 · 确认", task2Title:"确认 COD 订单",
+  task3Tag:"3 · 补货", task3Title:"补低库存商品",
+  statUtang:"待收赊账", statCod:"待确认 COD", statLow:"低库存商品", statOrders:"订单总数",
+  ordersTitle:"订单 / COD",
+  ordersLead:"逐单登记。点状态按钮推进：待确认 → 已发货 → 已签收。",
+  fCustomer:"顾客姓名", fItem:"商品", fAmount:"金额 (₱)", fStatus:"状态",
+  phCustomer:"例：Maria Santos", phItem:"例：大米 5kg", phStockItem:"例：洗发水小包", phShop:"例：Maria's Store",
+  stPending:"待确认", stShipped:"已发货", stDelivered:"已签收", stRefused:"拒收 / 退回",
+  addOrder:"＋ 添加订单",
+  utangTitle:"赊账本 Utang",
+  utangLead:"谁欠多少、什么时候到期，一眼看清。逾期的会变红，排在最前面。",
+  fDue:"到期日期", addUtang:"＋ 添加赊账", utangTotal:"待收总额",
+  stockTitle:"库存提醒",
+  stockLead:"给每件商品设一个提醒线，库存降到提醒线就标红提醒补货。",
+  fQty:"当前数量", fAlert:"降到多少提醒", addStock:"＋ 添加商品",
+  profitTitle:"利润速算",
+  profitLead:"定价前先算清：扣掉平台费和运费补贴后，每件到底赚多少。",
+  fCost:"每件成本 (₱)", fPrice:"售价 (₱)", fFee:"平台费 (%)",
+  fShip:"你补贴的运费 (₱)", profitNet:"每件净利润", profitMargin:"利润率",
+  profitNote:"平台费按售价收取。具体费率请以平台 Seller Centre 最新公布为准。",
+  waTitle:"WhatsApp 回复话术",
+  waLead:"选一个场景，填好姓名和金额，复制粘贴到 WhatsApp 就能发，礼貌又省时。",
+  fShop:"你的店名", copyBtn:"📋 复制话术",
+  shareTitle:"💛 分享给同行卖家",
+  shareText:"认识还在用本子记账的杂货店或网店卖家吗？把这个免费工具发给他。",
+  shareBtn:"📋 复制分享文案",
+  shareHonest:"如实说明：这个离线文件无法自动追踪邀请和佣金，也没有自动会员奖励。如有奖励活动，凭订单截图人工核对发放。",
+  footer:"一键开店管家 · 离线可用 · 记录不离开这台设备",
+  emptyOrders:"还没有订单。在上方添加第一单，或点「试试示例数据」。",
+  emptyUtang:"还没有赊账记录。顾客赊账时在上方登记一笔。",
+  emptyStock:"还没有商品。把畅销品加进来，缺货前提前提醒你。",
+  emptyToday:"这里还空着——点上方「✨ 试试示例数据」看看今日三件事怎么工作，看完清空再录自己的记录。",
+  taskNoneUtang:"🎉 没有要催的赊账，干干净净！",
+  taskNoneCod:"🎉 没有待确认的 COD 订单。",
+  taskNoneStock:"🎉 库存健康，暂时不用补货。",
+  overdueBy:function(d){return "已逾期 "+d+" 天";},
+  dueToday:"今天到期", dueOn:function(d){return "到期 "+d;},
+  paidBadge:"已还清 ✓", markPaid:"标记已还", markUnpaid:"撤销已还",
+  deleteBtn:"删除", nextStatus:"推进状态 →",
+  lowBadge:"⚠ 低库存 · 补货", okBadge:"库存充足",
+  leftText:function(q,a){return "剩 "+q+" 件 · 提醒线 "+a;},
+  profitGood:"利润率健康。可以保持价格，或做组合套装卖更多。",
+  profitThin:"利润偏薄。试试小幅涨价，或捆绑销售。",
+  profitLoss:"每件都在亏钱。先涨价或压低成本再卖。",
+  feeLine:function(f){return "平台费扣除："+f;},
+  copied:"已复制！粘贴到 WhatsApp 即可 ✓",
+  copyFail:"复制失败——请长按文字手动复制。",
+  demoLoaded:"示例数据已载入。随便逛，之后可随时清空。",
+  cleared:"数据已全部清空。",
+  confirmClear:"确定清空这台设备上的全部订单、赊账和库存记录吗？清空后无法恢复。",
+  confirmDemo:"载入示例数据？这会替换当前设备上的记录。",
+  tplCod:"COD 确认单", tplUtang:"催赊账", tplStock:"缺货致歉", tplThanks:"感谢 / 邀复购",
+  shareCopy:"你好！我在用「一键开店管家 Shopkeeper Lite」——给小卖家的免费离线工具：COD 订单、赊账本、库存提醒、利润速算、WhatsApp 话术都有。免注册、无月费。想要的话我把文件发给你！"
+}};
+
+var TEMPLATES = {
+  cod:{
+    en:"Hi {name}! 😊 Thank you for ordering from {shop}. Your COD order total is {amount}. Please reply YES to confirm, and please prepare the exact amount for the rider. Salamat!",
+    zh:"您好 {name}！😊 感谢您在 {shop} 下单。您的 COD 货到付款订单总额是 {amount}。请回复 YES 确认，并请备好零钱给配送员。谢谢！"
+  },
+  utang:{
+    en:"Hi {name}, friendly reminder from {shop} 💛 Your balance is {amount}. You can pay anytime this week — GCash or cash at the store is fine. Thank you for your support!",
+    zh:"您好 {name}，{shop} 温馨提醒 💛 您目前的赊账余额是 {amount}。本周内方便时付款即可，GCash 或到店现金都可以。感谢您的支持！"
+  },
+  stock:{
+    en:"Hi {name}, sorry po 🙏 The item you asked about is out of stock today at {shop}. New stock is coming soon — may I message you as soon as it arrives?",
+    zh:"您好 {name}，非常抱歉 🙏 您问的商品今天在 {shop} 缺货了。新货很快就到，到货后我第一时间通知您可以吗？"
+  },
+  thanks:{
+    en:"Hi {name}! Thank you for buying from {shop} again 💛 Your {amount} order is noted. As a suki, you get first dibs on new arrivals. See you soon!",
+    zh:"您好 {name}！感谢您再次光顾 {shop} 💛 您 {amount} 的订单已记好。作为老顾客，新货到店会优先通知您。期待再见！"
+  }
+};
+
+var STORE_KEY = "shopkeeper_lite_v1";
+var state = loadState();
+var currentTemplate = "cod";
+
+function defaultState(){ return { lang:"en", orders:[], utangs:[], stocks:[] }; }
+function loadState(){
+  try{
+    var raw = localStorage.getItem(STORE_KEY);
+    if(!raw) return defaultState();
+    var s = JSON.parse(raw);
+    if(!s || typeof s !== "object") return defaultState();
+    s.orders = Array.isArray(s.orders) ? s.orders : [];
+    s.utangs = Array.isArray(s.utangs) ? s.utangs : [];
+    s.stocks = Array.isArray(s.stocks) ? s.stocks : [];
+    s.lang = (s.lang === "zh") ? "zh" : "en";
+    return s;
+  }catch(e){ return defaultState(); }
+}
+function saveState(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+}
+function t(key){ return I18N[state.lang][key]; }
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function money(n){
+  var v = Number(n) || 0;
+  return "₱" + v.toLocaleString("en-PH",{minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits:2});
+}
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+function dateStr(d){
+  var m = String(d.getMonth()+1).padStart(2,"0");
+  var day = String(d.getDate()).padStart(2,"0");
+  return d.getFullYear() + "-" + m + "-" + day;
+}
+function todayStr(){ return dateStr(new Date()); }
+function offsetDate(days){ var d = new Date(); d.setDate(d.getDate()+days); return dateStr(d); }
+function daysBetween(fromStr, toStr){
+  var a = new Date(fromStr + "T00:00:00"), b = new Date(toStr + "T00:00:00");
+  return Math.round((b - a) / 86400000);
+}
+function $(id){ return document.getElementById(id); }
+
+var toastTimer = null;
+function toast(msg){
+  var el = $("toast"); el.textContent = msg; el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2600);
+}
+function copyText(text){
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try{ ok = document.execCommand("copy"); }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? t("copied") : t("copyFail"));
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast(t("copied")); }, fallback);
+  }else{ fallback(); }
+}
+
+/* ---------- Rendering ---------- */
+function statusBadge(status){
+  var map = {pending:"stPending", shipped:"stShipped", delivered:"stDelivered", refused:"stRefused"};
+  return '<span class="badge ' + esc(status) + '">' + esc(t(map[status] || "stPending")) + "</span>";
+}
+function renderToday(){
+  var today = todayStr();
+  var topUtang = utangPriority(state.utangs, today).slice(0,3);
+  var pending = state.orders.filter(function(o){ return o.status === "pending"; });
+  var low = state.stocks.filter(function(s){ return isLowStock(s.qty, s.alert); });
+
+  $("taskUtang").innerHTML = topUtang.length
+    ? "<ul>" + topUtang.map(function(u){
+        var od = isOverdue(u.due, u.paid, today);
+        var when = od ? t("overdueBy")(daysBetween(u.due, today))
+          : (u.due === today ? t("dueToday") : t("dueOn")(u.due));
+        return "<li><strong>" + esc(u.customer) + "</strong> · " + money(u.amount) +
+          (od ? ' <span class="badge overdue">' + esc(when) + "</span>" : " · " + esc(when)) + "</li>";
+      }).join("") + "</ul>"
+    : "<p>" + esc(t("taskNoneUtang")) + "</p>";
+
+  $("taskCod").innerHTML = pending.length
+    ? "<ul>" + pending.slice(0,3).map(function(o){
+        return "<li><strong>" + esc(o.customer) + "</strong> · " + esc(o.item) + " · " + money(o.amount) + "</li>";
+      }).join("") + "</ul>"
+    : "<p>" + esc(t("taskNoneCod")) + "</p>";
+
+  $("taskStock").innerHTML = low.length
+    ? "<ul>" + low.slice(0,3).map(function(s){
+        return "<li><strong>" + esc(s.item) + "</strong> · " + esc(t("leftText")(s.qty, s.alert)) + "</li>";
+      }).join("") + "</ul>"
+    : "<p>" + esc(t("taskNoneStock")) + "</p>";
+
+  $("statUtang").textContent = money(outstandingTotal(state.utangs));
+  $("statCod").textContent = pending.length;
+  $("statLow").textContent = low.length;
+  $("statOrders").textContent = state.orders.length;
+
+  var hasAny = state.orders.length || state.utangs.length || state.stocks.length;
+  $("todayEmpty").innerHTML = hasAny ? "" :
+    '<div class="empty"><span class="face">🧺</span>' + esc(t("emptyToday")) + "</div>";
+}
+function renderOrders(){
+  var el = $("orderList");
+  if(!state.orders.length){
+    el.innerHTML = '<div class="empty"><span class="face">📦</span>' + esc(t("emptyOrders")) + "</div>";
+    return;
+  }
+  el.innerHTML = state.orders.map(function(o){
+    return '<div class="item"><div><div class="who">' + esc(o.customer) + '</div>' +
+      '<div class="meta">' + esc(o.item) + " · " + esc(o.date || "") + "</div></div>" +
+      '<div class="amount">' + money(o.amount) + "</div>" + statusBadge(o.status) +
+      '<div class="item-actions">' +
+      '<button type="button" class="btn btn-small btn-yellow" data-action="cycle-order" data-id="' + esc(o.id) + '">' + esc(t("nextStatus")) + "</button>" +
+      '<button type="button" class="btn btn-small btn-danger" data-action="del-order" data-id="' + esc(o.id) + '">' + esc(t("deleteBtn")) + "</button>" +
+      "</div></div>";
+  }).join("");
+}
+function renderUtang(){
+  var today = todayStr();
+  var el = $("utangList");
+  var sorted = state.utangs.slice().sort(function(a,b){
+    if(a.paid !== b.paid) return a.paid ? 1 : -1;
+    var ao = isOverdue(a.due,a.paid,today) ? 0 : 1;
+    var bo = isOverdue(b.due,b.paid,today) ? 0 : 1;
+    if(ao !== bo) return ao - bo;
+    return a.due < b.due ? -1 : 1;
+  });
+  if(!sorted.length){
+    el.innerHTML = '<div class="empty"><span class="face">📒</span>' + esc(t("emptyUtang")) + "</div>";
+  }else{
+    el.innerHTML = sorted.map(function(u){
+      var od = isOverdue(u.due, u.paid, today);
+      var when = u.paid ? "" : (od ? t("overdueBy")(daysBetween(u.due, today))
+        : (u.due === today ? t("dueToday") : t("dueOn")(u.due)));
+      var badge = u.paid ? '<span class="badge paid">' + esc(t("paidBadge")) + "</span>"
+        : (od ? '<span class="badge overdue">' + esc(when) + "</span>"
+              : '<span class="badge">' + esc(when) + "</span>");
+      return '<div class="item' + (od ? " is-overdue" : "") + (u.paid ? " is-paid" : "") + '">' +
+        '<div><div class="who">' + esc(u.customer) + '</div>' +
+        '<div class="meta">' + esc(t("dueOn")(u.due)) + "</div></div>" +
+        '<div class="amount">' + money(u.amount) + "</div>" + badge +
+        '<div class="item-actions">' +
+        '<button type="button" class="btn btn-small ' + (u.paid ? "btn-ghost" : "btn-green") + '" data-action="toggle-utang" data-id="' + esc(u.id) + '">' +
+          esc(u.paid ? t("markUnpaid") : t("markPaid")) + "</button>" +
+        '<button type="button" class="btn btn-small btn-danger" data-action="del-utang" data-id="' + esc(u.id) + '">' + esc(t("deleteBtn")) + "</button>" +
+        "</div></div>";
+    }).join("");
+  }
+  $("utangTotal").textContent = money(outstandingTotal(state.utangs));
+}
+function renderStock(){
+  var el = $("stockList");
+  if(!state.stocks.length){
+    el.innerHTML = '<div class="empty"><span class="face">🛒</span>' + esc(t("emptyStock")) + "</div>";
+    return;
+  }
+  el.innerHTML = state.stocks.map(function(s){
+    var low = isLowStock(s.qty, s.alert);
+    return '<div class="item' + (low ? " is-overdue" : "") + '">' +
+      '<div><div class="who">' + esc(s.item) + '</div>' +
+      '<div class="meta">' + esc(t("leftText")(s.qty, s.alert)) + "</div></div>" +
+      (low ? '<span class="badge low">' + esc(t("lowBadge")) + "</span>"
+           : '<span class="badge ok">' + esc(t("okBadge")) + "</span>") +
+      '<div class="qty-ctrl">' +
+      '<button type="button" data-action="qty-minus" data-id="' + esc(s.id) + '" aria-label="-1">−</button>' +
+      '<span class="q">' + esc(s.qty) + "</span>" +
+      '<button type="button" data-action="qty-plus" data-id="' + esc(s.id) + '" aria-label="+1">＋</button></div>' +
+      '<div class="item-actions"><button type="button" class="btn btn-small btn-danger" data-action="del-stock" data-id="' + esc(s.id) + '">' + esc(t("deleteBtn")) + "</button></div></div>";
+  }).join("");
+}
+function renderProfit(){
+  var r = profitCalc($("pCost").value, $("pPrice").value, $("pFee").value, $("pShip").value);
+  $("profitNet").textContent = (r.net < 0 ? "−" : "") + money(Math.abs(r.net));
+  $("profitMargin").textContent = r.margin.toFixed(1) + "%";
+  $("profitBox").classList.toggle("negative", r.net < 0);
+  var hint = r.net < 0 ? t("profitLoss") : (r.margin < 15 ? t("profitThin") : t("profitGood"));
+  $("profitHint").textContent = hint + " " + t("feeLine")(money(r.fee));
+}
+function renderWa(){
+  var chips = [
+    {key:"cod", label:"tplCod"}, {key:"utang", label:"tplUtang"},
+    {key:"stock", label:"tplStock"}, {key:"thanks", label:"tplThanks"}
+  ];
+  $("templateChips").innerHTML = chips.map(function(c){
+    return '<button type="button" class="chip' + (currentTemplate === c.key ? " active" : "") +
+      '" data-template="' + c.key + '">' + esc(t(c.label)) + "</button>";
+  }).join("");
+  var name = $("wName").value.trim() || (state.lang === "zh" ? "朋友" : "friend");
+  var shop = $("wShop").value.trim() || (state.lang === "zh" ? "我们小店" : "our store");
+  var amt = $("wAmount").value ? money($("wAmount").value) : "₱___";
+  $("waPreview").textContent = TEMPLATES[currentTemplate][state.lang]
+    .replace("{name}", name).replace("{shop}", shop).replace("{amount}", amt);
+}
+function applyLang(){
+  document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var v = t(el.getAttribute("data-i18n"));
+    if(typeof v === "string") el.textContent = v;
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
+    var v = t(el.getAttribute("data-i18n-ph"));
+    if(typeof v === "string") el.placeholder = v;
+  });
+  $("langEn").classList.toggle("active", state.lang === "en");
+  $("langZh").classList.toggle("active", state.lang === "zh");
+  $("langEn").setAttribute("aria-pressed", state.lang === "en");
+  $("langZh").setAttribute("aria-pressed", state.lang === "zh");
+  renderAll();
+}
+function renderAll(){
+  renderToday(); renderOrders(); renderUtang(); renderStock(); renderProfit(); renderWa();
+}
+
+/* ---------- Demo data (dates relative to today) ---------- */
+function loadDemo(){
+  state.orders = [
+    {id:uid(), customer:"Maria Santos", item:"Rice 5kg + eggs 1 tray", amount:485, status:"pending", date:todayStr()},
+    {id:uid(), customer:"Juan Dela Cruz", item:"3-in-1 coffee x10", amount:150, status:"pending", date:todayStr()},
+    {id:uid(), customer:"Ana Reyes", item:"Shampoo sachet x12", amount:96, status:"shipped", date:offsetDate(-1)},
+    {id:uid(), customer:"Jose Garcia", item:"Cooking oil 1L", amount:165, status:"delivered", date:offsetDate(-2)}
+  ];
+  state.utangs = [
+    {id:uid(), customer:"Rosa Mendoza", amount:750, due:offsetDate(-4), paid:false},
+    {id:uid(), customer:"Pedro Lim", amount:320, due:offsetDate(0), paid:false},
+    {id:uid(), customer:"Lorna Aquino", amount:1200, due:offsetDate(5), paid:false},
+    {id:uid(), customer:"Mark Torres", amount:200, due:offsetDate(-9), paid:true}
+  ];
+  state.stocks = [
+    {id:uid(), item:"Shampoo sachet", qty:6, alert:12},
+    {id:uid(), item:"3-in-1 coffee", qty:48, alert:20},
+    {id:uid(), item:"Rice 5kg", qty:4, alert:5},
+    {id:uid(), item:"Cooking oil 1L", qty:15, alert:6}
+  ];
+  saveState(); renderAll(); toast(t("demoLoaded"));
+}
+
+/* ---------- Events ---------- */
+$("tabs").addEventListener("click", function(e){
+  var btn = e.target.closest(".tab"); if(!btn) return;
+  document.querySelectorAll(".tab").forEach(function(x){
+    x.classList.toggle("active", x === btn);
+    x.setAttribute("aria-selected", x === btn);
+  });
+  document.querySelectorAll(".panel").forEach(function(p){
+    p.classList.toggle("active", p.id === "panel-" + btn.getAttribute("data-tab"));
+  });
+});
+$("langEn").addEventListener("click", function(){ state.lang = "en"; saveState(); applyLang(); });
+$("langZh").addEventListener("click", function(){ state.lang = "zh"; saveState(); applyLang(); });
+$("demoBtn").addEventListener("click", function(){
+  var hasAny = state.orders.length || state.utangs.length || state.stocks.length;
+  if(hasAny && !window.confirm(t("confirmDemo"))) return;
+  loadDemo();
+});
+$("clearBtn").addEventListener("click", function(){
+  if(!window.confirm(t("confirmClear"))) return;
+  var lang = state.lang;
+  state = defaultState(); state.lang = lang;
+  saveState(); renderAll(); toast(t("cleared"));
+});
+
+$("orderForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  state.orders.unshift({
+    id:uid(), customer:$("oCustomer").value.trim(), item:$("oItem").value.trim(),
+    amount:Number($("oAmount").value)||0, status:$("oStatus").value, date:todayStr()
+  });
+  saveState(); renderAll(); e.target.reset();
+});
+$("utangForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  state.utangs.unshift({
+    id:uid(), customer:$("uCustomer").value.trim(),
+    amount:Number($("uAmount").value)||0, due:$("uDue").value, paid:false
+  });
+  saveState(); renderAll(); e.target.reset(); $("uDue").value = offsetDate(7);
+});
+$("stockForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  state.stocks.unshift({
+    id:uid(), item:$("sItem").value.trim(),
+    qty:Math.max(0, parseInt($("sQty").value,10)||0),
+    alert:Math.max(0, parseInt($("sAlert").value,10)||0)
+  });
+  saveState(); renderAll(); e.target.reset();
+});
+
+document.body.addEventListener("click", function(e){
+  var btn = e.target.closest("[data-action]"); if(!btn) return;
+  var id = btn.getAttribute("data-id"), action = btn.getAttribute("data-action");
+  var cycle = ["pending","shipped","delivered","refused"];
+  if(action === "cycle-order"){
+    state.orders.forEach(function(o){
+      if(o.id === id) o.status = cycle[(cycle.indexOf(o.status)+1) % cycle.length];
+    });
+  }else if(action === "del-order"){
+    state.orders = state.orders.filter(function(o){ return o.id !== id; });
+  }else if(action === "toggle-utang"){
+    state.utangs.forEach(function(u){ if(u.id === id) u.paid = !u.paid; });
+  }else if(action === "del-utang"){
+    state.utangs = state.utangs.filter(function(u){ return u.id !== id; });
+  }else if(action === "del-stock"){
+    state.stocks = state.stocks.filter(function(s){ return s.id !== id; });
+  }else if(action === "qty-plus" || action === "qty-minus"){
+    state.stocks.forEach(function(s){
+      if(s.id === id) s.qty = Math.max(0, s.qty + (action === "qty-plus" ? 1 : -1));
+    });
+  }else{ return; }
+  saveState(); renderAll();
+});
+
+["pCost","pPrice","pFee","pShip"].forEach(function(id){
+  $(id).addEventListener("input", renderProfit);
+});
+["wName","wAmount","wShop"].forEach(function(id){
+  $(id).addEventListener("input", renderWa);
+});
+$("templateChips").addEventListener("click", function(e){
+  var chip = e.target.closest("[data-template]"); if(!chip) return;
+  currentTemplate = chip.getAttribute("data-template"); renderWa();
+});
+$("copyWaBtn").addEventListener("click", function(){ copyText($("waPreview").textContent); });
+$("copyShareBtn").addEventListener("click", function(){ copyText(t("shareCopy")); });
+
+$("uDue").value = offsetDate(7);
+applyLang();
+</script>
+</body>
+</html>
