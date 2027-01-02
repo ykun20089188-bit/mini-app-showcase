@@ -69,6 +69,62 @@ footer a{color:#38bdf8}
 .socialrow a.tt .dot{background:#fe2c55}
 .socialrow a.yt .dot{background:#ff0000}
 @media(max-width:560px){.socialrow a{padding:8px 14px;font-size:14px}.brandbanner{border-radius:12px}}
+
+/* v11 pleasant journal theme + categories + music */
+:root{--navy:#12315e;--ink:#24344d;--cream:#fff8e8;--paper:#fffdf7;--yellow:#ffe45c;--coral:#ff6b5e;--mint:#bfe8d2;--sky:#cfe8ff;--lilac:#e6dcff}
+html{scroll-behavior:smooth}
+body{background-color:var(--cream);background-image:linear-gradient(rgba(18,49,94,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(18,49,94,.07) 1px,transparent 1px);background-size:28px 28px;color:var(--ink);font-family:"Noto Sans","PingFang SC","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:1080px}
+.brandbanner{border:3px solid var(--navy);border-radius:24px;box-shadow:0 10px 0 rgba(18,49,94,.12)}
+.socialrow a,.langbar button{background:#fff;color:var(--navy);border:2px solid var(--navy);box-shadow:0 3px 0 rgba(18,49,94,.18)}
+.socialrow .social-label{color:var(--navy);font-weight:800}
+header{padding:42px 18px 30px}
+.badge{background:var(--mint);color:var(--navy);border:2px dashed var(--navy);font-weight:800}
+h1{color:var(--navy);font-weight:900;letter-spacing:-.02em}
+h1 span{color:var(--navy);background:linear-gradient(transparent 55%,var(--yellow) 55%);padding:0 .12em;border-radius:6px}
+.sub,.lead,.fine{color:#52647c}
+.cta{border:2px solid var(--navy);border-radius:999px;box-shadow:0 5px 0 var(--navy);transition:transform .15s,box-shadow .15s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--navy)}
+.cta.free-cta{background:var(--coral);color:#fff}.cta.free-cta:hover{background:#f05245}
+.cta.alt{background:#2f7de1;color:#fff}.cta.alt:hover{background:#1f6ac7}
+.cta-note{color:#52647c;font-weight:700}
+h2{color:var(--navy);font-weight:900}
+.freebox{background:rgba(255,253,247,.92);border:3px solid var(--navy);border-radius:26px;box-shadow:0 8px 0 rgba(18,49,94,.12);position:relative}
+.freebox:before{content:"";position:absolute;top:-14px;left:42px;width:110px;height:26px;background:rgba(255,228,92,.75);transform:rotate(-3deg);border-radius:3px}
+.freebox h2{color:var(--navy)}.freebox .lead{color:#52647c}
+.card,.feat,.price{background:var(--paper);border:2px solid var(--navy);border-radius:20px;box-shadow:0 6px 0 rgba(18,49,94,.13);position:relative;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-4px) rotate(-.3deg);box-shadow:0 10px 0 rgba(18,49,94,.16)}
+.card:before{content:"";position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-2deg);width:74px;height:20px;background:rgba(255,228,92,.72);border-radius:3px}
+.card:nth-child(4n+2){background:#f3fbf6}.card:nth-child(4n+3){background:#fff6f1}.card:nth-child(4n+4){background:#f5f1ff}
+.card h3,.feat h3{color:var(--navy);font-weight:900}
+.card p,.feat p,.card ul{color:#52647c}
+.card a{background:#2f7de1;border:2px solid var(--navy);border-radius:999px;box-shadow:0 3px 0 var(--navy)}
+.card a:hover{background:#1f6ac7}
+.card.free{background:#eefaf2;border-color:#16865a}.card.free a{background:#15965f}.card.free a:hover{background:#0f7d4f}
+.tag{background:var(--yellow);color:var(--navy);border:1.5px solid var(--navy)}
+.tag.free-tag{background:#15965f;color:#fff;border-color:#0f6b45}
+.bundle{background:#fff4d6!important;border-color:#d99a16}
+.step{border-bottom:2px dashed rgba(18,49,94,.2)}.step b{background:var(--coral);border:2px solid var(--navy)}.step p{color:#52647c}.step p strong{color:var(--navy)}
+.price .amount{color:var(--navy)}.price .amount strong{color:#15965f}
+footer{color:#52647c}footer a{color:#1f6ac7}
+section[style]{color:var(--ink)!important;background:rgba(255,253,247,.92);border:2px solid var(--navy);border-radius:22px;box-shadow:0 6px 0 rgba(18,49,94,.12)}
+section[style] a{color:#1f6ac7;font-weight:700}
+.catalogbar{position:sticky;top:8px;z-index:20;background:rgba(255,253,247,.96);border:3px solid var(--navy);border-radius:22px;padding:16px;margin:18px 0 26px;box-shadow:0 7px 0 rgba(18,49,94,.14);backdrop-filter:blur(6px)}
+.catalogbar h2{margin:0 0 4px;font-size:22px}
+.catalogbar p{color:#52647c;margin-bottom:12px}
+.catrow{display:flex;flex-wrap:wrap;gap:9px}
+.catbtn{appearance:none;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:10px 16px;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 var(--navy)}
+.catbtn:hover{transform:translateY(-1px)}
+.catbtn[aria-pressed="true"]{background:var(--yellow)}
+.catbtn[data-cat="free"][aria-pressed="true"]{background:var(--mint)}
+.catbtn[data-cat="bundles"][aria-pressed="true"]{background:#ffd6cf}
+.catcount{margin-top:11px;font-weight:800;color:#16865a}
+.card[hidden],.grid[hidden],.freebox[hidden],h2[hidden],p.lead[hidden]{display:none!important}
+.musicbtn{position:fixed;right:18px;bottom:18px;z-index:50;border:3px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:12px 18px;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 5px 0 var(--navy)}
+.musicbtn[aria-pressed="true"]{background:var(--mint)}
+.musicbtn:focus-visible,.catbtn:focus-visible,a:focus-visible,button:focus-visible{outline:4px solid #ffbf3f;outline-offset:3px}
+@media(max-width:640px){.catalogbar{top:4px;padding:13px}.catbtn{padding:9px 13px;font-size:15px}.musicbtn{right:12px;bottom:12px;padding:10px 14px}header{padding-top:28px}.cta.alt{margin-left:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.cta{transition:none}.card:hover,.cta:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -93,6 +149,21 @@ footer a{color:#38bdf8}
 </header>
 
 
+
+<section class="catalogbar" id="catalog" aria-label="Product categories">
+  <h2 data-en="🧭 Find a tool by your problem" data-zh="🧭 按你的问题找工具">🧭 Find a tool by your problem</h2>
+  <p data-en="Tap a category — only matching tools stay on the page. Start with FREE if you are new here." data-zh="点一个分类，页面只留对应的工具。新来的先看免费。">Tap a category — only matching tools stay on the page. Start with FREE if you are new here.</p>
+  <div class="catrow" role="group" aria-label="Filter products">
+    <button type="button" class="catbtn" data-cat="all" aria-pressed="true" data-en="✨ All" data-zh="✨ 全部">✨ All</button>
+    <button type="button" class="catbtn" data-cat="orders" aria-pressed="false" data-en="🧾 Orders" data-zh="🧾 订单">🧾 Orders</button>
+    <button type="button" class="catbtn" data-cat="profit" aria-pressed="false" data-en="💰 Profit" data-zh="💰 利润">💰 Profit</button>
+    <button type="button" class="catbtn" data-cat="customers" aria-pressed="false" data-en="💬 Customers" data-zh="💬 客户">💬 Customers</button>
+    <button type="button" class="catbtn" data-cat="inventory" aria-pressed="false" data-en="📦 Inventory" data-zh="📦 库存">📦 Inventory</button>
+    <button type="button" class="catbtn" data-cat="free" aria-pressed="false" data-en="🎁 FREE" data-zh="🎁 免费">🎁 FREE</button>
+    <button type="button" class="catbtn" data-cat="bundles" aria-pressed="false" data-en="🧰 Bundles" data-zh="🧰 合集">🧰 Bundles</button>
+  </div>
+  <div class="catcount" id="catCount" aria-live="polite"></div>
+</section>
 <section class="freebox" id="free-trial">
 <h2 data-en="🎁 FREE trial — try before you buy, no sign-up" data-zh="🎁 免费试用 — 先试后买，无需注册">🎁 FREE trial — try before you buy, no sign-up</h2>
 <p class="lead" data-en="Real working free versions for SEA sellers. Open one on your phone right now and use it with your real orders. No account, no card, works offline. Data stays on your device." data-zh="给东南亚卖家的真实可用免费版。现在就用手机打开，拿真实订单试。无需账号、无需绑卡、离线可用，数据只存在你的设备上。">Real working free versions for SEA sellers. Open one on your phone right now and use it with your real orders. No account, no card, works offline. Data stays on your device.</p>
@@ -286,6 +357,85 @@ let lang=localStorage.getItem('showcase_lang')||'en';
 function applyLang(){document.querySelectorAll('[data-en]').forEach(e=>{e.textContent=e.dataset[lang]});document.documentElement.lang=lang==='zh'?'zh-CN':'en';document.getElementById('langBtn').textContent=lang==='zh'?'EN / 中文':'中文 / EN';}
 function toggleLang(){lang=lang==='en'?'zh':'en';localStorage.setItem('showcase_lang',lang);applyLang();}
 applyLang();
+
+/* v11 categories: keyword map keeps every existing card and link intact */
+const CAT_RULES={
+ orders:['livesell','cod guard','packing','return & refund','order board','orders','parcel','ship'],
+ profit:['profit','adroi','supplier price','price tag','commission','paycalc','budget','expenselog','quote','invoice','daily cash','reconciliation','sales & utang'],
+ customers:['utang','loyalty','stamp','noshow','review collector','clientlist','bookeasy','menuqr','product copy','appointment','customers','whatsapp','hulugan','installment'],
+ inventory:['expiry','reorder','stockroom','inventory','supplier','packing checklist','stock'],
+ bundles:['bundle','starter pack','growth bundle','5-bundle']
+};
+const allCards=[...document.querySelectorAll('.card')];
+allCards.forEach(card=>{
+ const text=(card.textContent||'').toLowerCase();const cats=new Set();
+ Object.entries(CAT_RULES).forEach(([cat,words])=>{if(words.some(w=>text.includes(w)))cats.add(cat)});
+ if(card.classList.contains('free'))cats.add('free');
+ if(card.classList.contains('bundle'))cats.add('bundles');
+ card.dataset.cats=[...cats].join(' ');
+});
+function refreshSections(){
+ document.querySelectorAll('.grid').forEach(grid=>{
+   const visible=[...grid.querySelectorAll('.card')].some(c=>!c.hidden);
+   grid.hidden=!visible;
+   let el=grid.previousElementSibling;
+   while(el&&(el.tagName==='P'||el.tagName==='H2')){el.hidden=!visible;if(el.tagName==='H2')break;el=el.previousElementSibling;}
+ });
+ document.querySelectorAll('.freebox').forEach(box=>{
+   const cards=box.querySelectorAll('.card');
+   if(cards.length)box.hidden=![...cards].some(c=>!c.hidden);
+ });
+}
+function setCategory(cat){
+ let shown=0;
+ allCards.forEach(card=>{
+   const ok=cat==='all'||(card.dataset.cats||'').split(' ').includes(cat);
+   card.hidden=!ok;if(ok)shown++;
+ });
+ document.querySelectorAll('.catbtn').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cat===cat)));
+ refreshSections();
+ const count=document.getElementById('catCount');
+ count.textContent=(typeof lang!=='undefined'&&lang==='zh')?('找到 '+shown+' 款工具'):(shown+' tools shown');
+}
+document.querySelectorAll('.catbtn').forEach(b=>b.addEventListener('click',()=>setCategory(b.dataset.cat)));
+setCategory('all');
+/* v11 original gentle music: WebAudio synthesis only, default OFF, starts only after a tap */
+let audioCtx=null,musicTimer=null,musicOn=false,noteStep=0;
+const NOTES=[261.63,329.63,392.00,523.25,392.00,329.63,293.66,349.23,440.00,349.23];
+function playNote(freq,when,dur,vol,type){
+ const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+ osc.type=type;osc.frequency.value=freq;
+ gain.gain.setValueAtTime(0.0001,when);
+ gain.gain.exponentialRampToValueAtTime(vol,when+0.08);
+ gain.gain.exponentialRampToValueAtTime(0.0001,when+dur);
+ osc.connect(gain).connect(audioCtx.destination);osc.start(when);osc.stop(when+dur+0.05);
+}
+function scheduleMusic(){
+ if(!musicOn||!audioCtx)return;
+ const now=audioCtx.currentTime+0.05;
+ playNote(NOTES[noteStep%NOTES.length],now,1.5,0.045,'sine');
+ if(noteStep%4===0)playNote(NOTES[noteStep%NOTES.length]/2,now,3.2,0.025,'triangle');
+ noteStep++;
+ musicTimer=setTimeout(scheduleMusic,950);
+}
+const musicBtn=document.getElementById('musicBtn');
+musicBtn.addEventListener('click',async()=>{
+ musicOn=!musicOn;
+ musicBtn.setAttribute('aria-pressed',String(musicOn));
+ const label=musicBtn.querySelector('span');
+ label.dataset.en=musicOn?'🎵 Music: ON':'🎵 Music: OFF';
+ label.dataset.zh=musicOn?'🎵 音乐：开':'🎵 音乐：关';
+ label.textContent=(typeof lang!=='undefined'&&lang==='zh')?label.dataset.zh:label.dataset.en;
+ if(musicOn){
+   if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+   await audioCtx.resume();scheduleMusic();
+ }else{
+   clearTimeout(musicTimer);musicTimer=null;
+   if(audioCtx)await audioCtx.suspend();
+ }
+});
 </script>
+
+<button type="button" class="musicbtn" id="musicBtn" aria-pressed="false" aria-label="Toggle gentle background music"><span data-en="🎵 Music: OFF" data-zh="🎵 音乐：关">🎵 Music: OFF</span></button>
 </body>
 </html>
