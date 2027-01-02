@@ -352,6 +352,7 @@ section[style] a{color:#1f6ac7;font-weight:700}
 <p><b>Is there a subscription?</b> No. One-time payment, you own the file forever.</p>
 <p><b>Where is my data?</b> On your own device, with export/backup built in.</p>
 </section>
+<button type="button" class="musicbtn" id="musicBtn" aria-pressed="false" aria-label="Toggle gentle background music"><span data-en="🎵 Music: OFF" data-zh="🎵 音乐：关">🎵 Music: OFF</span></button>
 <script>
 let lang=localStorage.getItem('showcase_lang')||'en';
 function applyLang(){document.querySelectorAll('[data-en]').forEach(e=>{e.textContent=e.dataset[lang]});document.documentElement.lang=lang==='zh'?'zh-CN':'en';document.getElementById('langBtn').textContent=lang==='zh'?'EN / 中文':'中文 / EN';}
@@ -399,8 +400,10 @@ function setCategory(cat){
 }
 document.querySelectorAll('.catbtn').forEach(b=>b.addEventListener('click',()=>setCategory(b.dataset.cat)));
 setCategory('all');
-/* v11 original gentle music: WebAudio synthesis only, default OFF, starts only after a tap */
-let audioCtx=null,musicTimer=null,musicOn=false,noteStep=0;
+/* v12 fix: music button MUST be in the DOM before this script (in v11 it sat after
+   the script block, so getElementById returned null, handler never bound, clicks did nothing).
+   WebAudio synthesis only, default OFF, starts only after a tap. */
+let audioCtx=null,masterGain=null,musicTimer=null,musicOn=false,noteStep=0,musicGen=0;
 const NOTES=[261.63,329.63,392.00,523.25,392.00,329.63,293.66,349.23,440.00,349.23];
 function playNote(freq,when,dur,vol,type){
  const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
@@ -408,34 +411,65 @@ function playNote(freq,when,dur,vol,type){
  gain.gain.setValueAtTime(0.0001,when);
  gain.gain.exponentialRampToValueAtTime(vol,when+0.08);
  gain.gain.exponentialRampToValueAtTime(0.0001,when+dur);
- osc.connect(gain).connect(audioCtx.destination);osc.start(when);osc.stop(when+dur+0.05);
+ osc.connect(gain).connect(masterGain);osc.start(when);osc.stop(when+dur+0.05);
 }
 function scheduleMusic(){
- if(!musicOn||!audioCtx)return;
+ if(!musicOn||!audioCtx||audioCtx.state!=='running')return;
  const now=audioCtx.currentTime+0.05;
  playNote(NOTES[noteStep%NOTES.length],now,1.5,0.045,'sine');
  if(noteStep%4===0)playNote(NOTES[noteStep%NOTES.length]/2,now,3.2,0.025,'triangle');
  noteStep++;
- musicTimer=setTimeout(scheduleMusic,950);
+ musicTimer=setTimeout(()=>{musicTimer=null;scheduleMusic();},950);
 }
 const musicBtn=document.getElementById('musicBtn');
-musicBtn.addEventListener('click',async()=>{
- musicOn=!musicOn;
- musicBtn.setAttribute('aria-pressed',String(musicOn));
+function setMusicUI(on){
+ if(!musicBtn)return;
+ musicBtn.setAttribute('aria-pressed',String(on));
  const label=musicBtn.querySelector('span');
- label.dataset.en=musicOn?'🎵 Music: ON':'🎵 Music: OFF';
- label.dataset.zh=musicOn?'🎵 音乐：开':'🎵 音乐：关';
+ if(!label)return;
+ label.dataset.en=on?'🎵 Music: ON':'🎵 Music: OFF';
+ label.dataset.zh=on?'🎵 音乐：开':'🎵 音乐：关';
  label.textContent=(typeof lang!=='undefined'&&lang==='zh')?label.dataset.zh:label.dataset.en;
- if(musicOn){
-   if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
-   await audioCtx.resume();scheduleMusic();
- }else{
-   clearTimeout(musicTimer);musicTimer=null;
-   if(audioCtx)await audioCtx.suspend();
- }
-});
+}
+if(musicBtn){
+ musicBtn.addEventListener('click',async()=>{
+  const gen=++musicGen;
+  musicOn=!musicOn;
+  setMusicUI(musicOn);
+  if(musicOn){
+   try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)throw new Error('WebAudio not supported');
+    if(!audioCtx){
+     audioCtx=new AC();
+     masterGain=audioCtx.createGain();
+     masterGain.gain.value=0;
+     masterGain.connect(audioCtx.destination);
+    }
+    await audioCtx.resume();
+    if(gen!==musicGen||!musicOn)return; /* a newer tap already turned it off */
+    const t=audioCtx.currentTime;
+    masterGain.gain.cancelScheduledValues(t);
+    masterGain.gain.setValueAtTime(masterGain.gain.value,t);
+    masterGain.gain.linearRampToValueAtTime(1,t+0.25);
+    if(musicTimer===null)scheduleMusic();
+   }catch(err){
+    if(gen===musicGen){musicOn=false;setMusicUI(false);}
+   }
+  }else{
+   if(musicTimer!==null){clearTimeout(musicTimer);musicTimer=null;}
+   if(audioCtx&&masterGain){
+    const t=audioCtx.currentTime;
+    masterGain.gain.cancelScheduledValues(t);
+    masterGain.gain.setValueAtTime(masterGain.gain.value,t);
+    masterGain.gain.linearRampToValueAtTime(0,t+0.15); /* instant silence, no frozen tail */
+    setTimeout(()=>{ /* suspend only if still off, so rapid re-tap is not cut off */
+     if(!musicOn&&audioCtx&&audioCtx.state==='running')audioCtx.suspend().catch(()=>{});
+    },250);
+   }
+  }
+ });
+}
 </script>
-
-<button type="button" class="musicbtn" id="musicBtn" aria-pressed="false" aria-label="Toggle gentle background music"><span data-en="🎵 Music: OFF" data-zh="🎵 音乐：关">🎵 Music: OFF</span></button>
 </body>
 </html>
