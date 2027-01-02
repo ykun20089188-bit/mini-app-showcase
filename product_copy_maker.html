@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product Copy Maker · 商品文案助手 — Kun Tools</title>
+<meta name="description" content="Free product copy maker for small sellers: 5 titles, description, FAQs and a WhatsApp reply from your real product info. No sign-up, works offline, English / 中文.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(160deg,#fff7ed,#ecfeff 55%,#eef2ff);color:#172033}
+.wrap{max-width:980px;margin:auto;padding:22px 16px 48px}header{display:flex;justify-content:space-between;gap:16px;align-items:start}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.08;margin:8px 0}.sub{color:#52607a;font-size:17px;line-height:1.55;max-width:680px}
+.badge{display:inline-block;background:#172033;color:#fff;border-radius:999px;padding:7px 12px;font-weight:700;font-size:13px}
+button{border:0;border-radius:14px;padding:13px 18px;font-size:16px;font-weight:750;cursor:pointer;background:#0f766e;color:#fff}
+button.secondary{background:#fff;color:#172033;border:1px solid #cbd5e1}button:active{transform:scale(.98)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}@media(max-width:760px){.grid{grid-template-columns:1fr}header{display:block}}
+.card{background:rgba(255,255,255,.92);border:1px solid #e2e8f0;border-radius:22px;padding:20px;box-shadow:0 16px 40px rgba(15,23,42,.08)}
+label{display:block;font-weight:750;margin:15px 0 7px}input,textarea,select{width:100%;border:1.5px solid #cbd5e1;border-radius:13px;padding:13px;font:inherit;background:#fff}
+textarea{min-height:82px;resize:vertical}.hint{font-size:13px;color:#64748b;margin-top:5px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.out{white-space:pre-wrap;line-height:1.65;background:#f8fafc;border:1px dashed #94a3b8;border-radius:16px;padding:16px;min-height:330px}
+.warn{background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:12px 14px;color:#713f12;line-height:1.5;margin-top:16px}
+footer{color:#64748b;text-align:center;margin-top:24px;line-height:1.6}.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#172033;color:#fff;padding:11px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s}.toast.show{opacity:1}
+</style></head><body><main class="wrap">
+<p style="margin:0 0 14px"><a href="index.html" id="backLink" style="color:#0f766e;font-weight:750;text-decoration:none">← Back to Kun Tools free tools · 返回免费工具</a></p>
+<header><div><span class="badge">FREE SAMPLE · 免费样例</span><h1>商品标题 + 描述<br>一键改得更好卖</h1>
+<p class="sub">填真实信息，马上生成 5 个标题、一段商品描述、3 个常见问答和一条 WhatsApp 回复。离线可用，不用注册，不上传你的资料。</p></div>
+<button class="secondary" id="langBtn">English</button></header>
+
+<section class="grid">
+<div class="card">
+<label for="name">商品名称 *</label><input id="name" value="COD 防拒收记录工具">
+<label for="buyer">卖给谁？</label><input id="buyer" value="菲律宾和东南亚小卖家">
+<label for="features">真实功能 / 卖点（每行一条）</label><textarea id="features">记录拒收顾客和原因
+下单前先查历史记录
+手机浏览器打开，不用安装
+中英文切换</textarea>
+<label for="pain">顾客最怕什么问题？</label><input id="pain" value="货到付款被拒收，白白亏运费">
+<label for="price">价格（可留空）</label><input id="price" value="$19">
+<label for="proof">真实证明（没有就留空，不要编）</label><input id="proof" placeholder="例如：已有 10 位卖家试用反馈">
+<div class="actions"><button id="make">生成文案</button><button class="secondary" id="example">换个例子</button></div>
+<div class="warn">只写真实功能和真实价格。没有销量、评价或效果数据时，不要写“保证赚钱、保证涨销量”。</div>
+</div>
+<div class="card"><h2 style="margin-top:0">生成结果</h2><div class="out" id="out">点“生成文案”，结果会出现在这里。</div>
+<div class="actions"><button id="copy">复制全部</button><button class="secondary" id="share">分享给卖家朋友</button></div>
+<p class="hint">想要我帮你改 10 个商品？先用这个免费版试 1 个，满意再谈打包服务。</p></div>
+</section>
+<footer>Kun Tools · Offline tools for small sellers<br>免费样例，先试用，再决定要不要购买。</footer>
+</main><div class="toast" id="toast">已复制</div>
+<script>
+const $=id=>document.getElementById(id);let en=(localStorage.getItem('showcase_lang')==='en');
+function lines(s){return s.split(/\n|；|;/).map(x=>x.trim()).filter(Boolean)}
+function make(){
+ const name=$('name').value.trim()||'Your Product',buyer=$('buyer').value.trim(),pain=$('pain').value.trim(),price=$('price').value.trim(),proof=$('proof').value.trim(),fs=lines($('features').value);
+ const f=fs.length?fs:['Easy to use'];
+ if(!en){
+  $('out').textContent=
+`【5 个标题】
+1. ${name}｜${pain||'解决卖家每天的小麻烦'}
+2. 给${buyer||'小卖家'}用的 ${name}，简单上手
+3. 还在为「${pain||'重复工作'}」头疼？试试 ${name}
+4. ${name}：${f[0]}${price?' · '+price:''}
+5. 不用复杂设置，${name} 帮你把事情记清楚
+
+【商品描述】
+如果你是${buyer||'小卖家'}，最怕的就是${pain||'花时间又没结果'}。
+${name} 帮你：
+${f.map(x=>'✓ '+x).join('\n')}
+${price?'价格：'+price+'\n':''}${proof?'真实反馈：'+proof+'\n':''}先看免费样例，觉得适合再买，不用一开始就花大钱。
+
+【常见问答】
+Q：难不难用？
+A：不用学复杂操作，打开就能按提示一步步来。
+Q：手机能用吗？
+A：请先用免费版在你的手机浏览器试一下，确认顺手再买。
+Q：买之前能先了解吗？
+A：可以。先告诉我你卖什么、现在最麻烦的是哪一步，我帮你判断适不适合。
+
+【WhatsApp 回复】
+你好，我是 Kun。你现在最麻烦的是${pain||'哪一步'}吗？我先发你一个免费样例，你试完觉得有用，我们再聊要不要做完整版。`;
+ }else{
+  $('out').textContent=
+`[5 Titles]
+1. ${name} — Stop Losing Money on ${pain||'Everyday Seller Problems'}
+2. ${name} for ${buyer||'Small Sellers'}: Simple and Practical
+3. Still Struggling With ${pain||'Repetitive Work'}? Try ${name}
+4. ${name}: ${f[0]}${price?' · '+price:''}
+5. No Complicated Setup — ${name} Keeps Your Work Clear
+
+[Product Description]
+If you sell to ${buyer||'small-shop customers'}, you know the pain of ${pain||'wasting time and money'}.
+${name} helps you:
+${f.map(x=>'✓ '+x).join('\n')}
+${price?'Price: '+price+'\n':''}${proof?'Real feedback: '+proof+'\n':''}Try the free sample first. Buy only if it fits your shop.
+
+[FAQ]
+Q: Is it hard to use?
+A: No. Open it and follow the simple steps.
+Q: Does it work on my phone?
+A: Try the free version in your phone browser first.
+Q: Can I ask before buying?
+A: Yes. Tell me what you sell and your biggest problem, and I will tell you honestly if it fits.
+
+[WhatsApp Reply]
+Hi, I am Kun. Is ${pain||'this problem'} costing you time or money? I can send a free sample first. If it helps, we can talk about the full version.`;
+ }
+}
+$('make').onclick=make;
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('out').textContent);$('toast').textContent=en?'Copied':'已复制'}catch(e){$('toast').textContent=en?'Copy failed — select the text manually':'复制失败，请长按选中文字复制'}$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800)};
+$('share').onclick=async()=>{const data={title:document.title,text:en?'Free product copy maker for small sellers':'免费商品文案助手，小卖家可以试试',url:location.href};if(navigator.share){try{await navigator.share(data)}catch(e){}}else{$('copy').click()}};
+$('example').onclick=()=>{$('name').value='手工椰子皂';$('buyer').value='喜欢天然洗护的顾客';$('features').value='椰子油手工制作\n泡沫细腻\n每块约100克\n适合日常洗手洗澡';$('pain').value='皮肤干、普通香皂洗完紧绷';$('price').value='₱149';$('proof').value='';make()};
+const UI={en:{badge:'FREE SAMPLE',h1:'Product titles + description<br>that sell better',sub:'Enter real info and get 5 titles, a product description, 3 FAQs and a WhatsApp reply. Works offline, no sign-up, nothing uploaded.',name:'Product name *',buyer:'Who is it for?',features:'Real features / selling points (one per line)',pain:'What problem worries your buyer most?',price:'Price (optional)',proof:'Real proof (leave blank if none — do not invent)',make:'Generate copy',example:'Try another example',warn:'Use real features and real prices only. Without real sales or review data, never claim guaranteed sales or income.',result:'Your copy',copy:'Copy all',share:'Share with a seller friend',hint:'Want 10 products rewritten for you? Try 1 free here first, then message me about a bundle.',footer:'Kun Tools · Offline tools for small sellers<br>Free sample first — buy only if it helps.',back:'← Back to Kun Tools free tools'},
+zh:{badge:'FREE SAMPLE · 免费样例',h1:'商品标题 + 描述<br>一键改得更好卖',sub:'填真实信息，马上生成 5 个标题、一段商品描述、3 个常见问答和一条 WhatsApp 回复。离线可用，不用注册，不上传你的资料。',name:'商品名称 *',buyer:'卖给谁？',features:'真实功能 / 卖点（每行一条）',pain:'顾客最怕什么问题？',price:'价格（可留空）',proof:'真实证明（没有就留空，不要编）',make:'生成文案',example:'换个例子',warn:'只写真实功能和真实价格。没有销量、评价或效果数据时，不要写“保证赚钱、保证涨销量”。',result:'生成结果',copy:'复制全部',share:'分享给卖家朋友',hint:'想要我帮你改 10 个商品？先用这个免费版试 1 个，满意再谈打包服务。',footer:'Kun Tools · Offline tools for small sellers<br>免费样例，先试用，再决定要不要购买。',back:'← 返回 Kun Tools 免费工具'}};
+function applyUI(){const t=UI[en?'en':'zh'];document.querySelector('.badge').textContent=t.badge;document.querySelector('h1').innerHTML=t.h1;document.querySelector('.sub').textContent=t.sub;['name','buyer','features','pain','price','proof'].forEach(k=>{document.querySelector('label[for="'+k+'"]').textContent=t[k]});$('make').textContent=t.make;$('example').textContent=t.example;document.querySelector('.warn').textContent=t.warn;document.querySelector('.card h2').textContent=t.result;$('copy').textContent=t.copy;$('share').textContent=t.share;document.querySelector('.hint').textContent=t.hint;document.querySelector('footer').innerHTML=t.footer;$('backLink').textContent=t.back;$('langBtn').textContent=en?'中文':'English';document.documentElement.lang=en?'en':'zh-CN';}
+$('langBtn').onclick=()=>{en=!en;localStorage.setItem('showcase_lang',en?'en':'zh');applyUI();make()};
+applyUI();make();
+</script></body></html>
